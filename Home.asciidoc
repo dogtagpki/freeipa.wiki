@@ -5,3 +5,4 @@ This repository contains changes to FreeIPA to support link:https://github.com/d
 = Documentation =
 
 * link:Installation-Guide[Installation Guide]
+* link:User-Guide[User Guide]
