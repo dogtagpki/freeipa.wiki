@@ -2,6 +2,8 @@
 
 In IPA environment PKI server certificates are stored in an NSS database at `/etc/pki/pki-tomcat/alias` and the passwords for the NSS database are stored at `/etc/pki/pki-tomcat/password.conf`.
 
+A copy of CA certificates is stored at `/root/cacert.p12`. A copy of KRA certificates is stored at `/root/kracert.p12`.
+
 To display PKI server certificates:
 
 ----
