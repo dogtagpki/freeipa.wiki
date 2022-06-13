@@ -1,6 +1,6 @@
 # PKI Server Certificates
 
-In IPA environment PKI server certificates are stored in `/etc/pki/pki-tomcat/alias`.
+In IPA environment PKI server certificates are stored in an NSS database at `/etc/pki/pki-tomcat/alias` and the passwords for the NSS database are stored at `/etc/pki/pki-tomcat/password.conf`.
 
 To display PKI server certificates:
 
@@ -45,6 +45,26 @@ $ pki -d /etc/pki/pki-tomcat/alias nss-cert-find
   Not Valid Before: Mon Jun 13 21:11:20 UTC 2022
   Not Valid After: Sun Jun 02 21:11:20 UTC 2024
   Trust Flags: u,u,u
+----
+
+To display PKI server keys:
+
+----
+$ pki -d /etc/pki/pki-tomcat/alias -f /etc/pki/pki-tomcat/password.conf nss-key-find
+  Key ID: 0xdba68452013b87566aa4c3e45fb662c8716a3857
+  Algorithm: RSA
+
+  Key ID: 0x075f9fc5149d9b1287d2c56d9970aea40ed97ca0
+  Algorithm: RSA
+
+  Key ID: 0xcf5b25b8a97922c3890c3254a175804ba2bd6d48
+  Algorithm: RSA
+
+  Key ID: 0x8e7c23de7a25550be904ab0bccde801615b6f546
+  Algorithm: RSA
+
+  Key ID: 0xe654d587ca78d48f6cfacf9afff6fda0edef2b6f
+  Algorithm: RSA
 ----
 
 # CA Admin Certificate
