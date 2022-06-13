@@ -1,3 +1,52 @@
+# PKI Server Certificates
+
+In IPA environment PKI server certificates are stored in `/etc/pki/pki-tomcat/alias`.
+
+To display PKI server certificates:
+
+----
+$ pki -d /etc/pki/pki-tomcat/alias nss-cert-find
+  Nickname: caSigningCert cert-pki-ca
+  Serial Number: 0x1
+  Subject DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Mon Jun 13 21:11:10 UTC 2022
+  Not Valid After: Fri Jun 13 21:11:10 UTC 2042
+  Trust Flags: CTu,Cu,Cu
+
+  Nickname: ocspSigningCert cert-pki-ca
+  Serial Number: 0x2
+  Subject DN: CN=OCSP Subsystem,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Mon Jun 13 21:11:15 UTC 2022
+  Not Valid After: Sun Jun 02 21:11:15 UTC 2024
+  Trust Flags: u,u,u
+
+  Nickname: subsystemCert cert-pki-ca
+  Serial Number: 0x4
+  Subject DN: CN=CA Subsystem,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Mon Jun 13 21:11:25 UTC 2022
+  Not Valid After: Sun Jun 02 21:11:25 UTC 2024
+  Trust Flags: u,u,u
+
+  Nickname: auditSigningCert cert-pki-ca
+  Serial Number: 0x5
+  Subject DN: CN=CA Audit,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Mon Jun 13 21:11:30 UTC 2022
+  Not Valid After: Sun Jun 02 21:11:30 UTC 2024
+  Trust Flags: u,u,Pu
+
+  Nickname: Server-Cert cert-pki-ca
+  Serial Number: 0x3
+  Subject DN: CN=ipa.example.com,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Mon Jun 13 21:11:20 UTC 2022
+  Not Valid After: Sun Jun 02 21:11:20 UTC 2024
+  Trust Flags: u,u,u
+----
+
 # CA Admin Certificate
 
 In IPA environment the CA admin certificate is stored in `/root/.dogtag/pki-tomcat/ca_admin.cert`.
