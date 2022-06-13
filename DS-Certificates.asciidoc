@@ -1,6 +1,6 @@
-In IPA environment the DS certificates are stored in `/etc/dirsrv/slapd-<REALM>`.
+In IPA environment DS certificates are stored in an NSS database at `/etc/dirsrv/slapd-<REALM>` and the NSS database password is stored at `/etc/dirsrv/slapd-<REALM>/pwdfile.txt`.
 
-To check DS certificates:
+To display the DS certificates:
 
 ----
 $ pki -d /etc/dirsrv/slapd-EXAMPLE-COM nss-cert-find
@@ -19,4 +19,12 @@ $ pki -d /etc/dirsrv/slapd-EXAMPLE-COM nss-cert-find
   Not Valid Before: Mon Jun 13 20:06:24 UTC 2022
   Not Valid After: Thu Jun 13 20:06:24 UTC 2024
   Trust Flags: u,u,u
+----
+
+To display the DS keys:
+
+----
+$ pki -d /etc/dirsrv/slapd-EXAMPLE-COM -C /etc/dirsrv/slapd-EXAMPLE-COM/pwdfile.txt nss-key-find
+  Key ID: 0x96b2e8b77434efc7620318a4e1a2b4230a2677fd
+  Algorithm: RSA
 ----
