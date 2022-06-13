@@ -1,8 +1,8 @@
 # PKI Server Certificates
 
-In IPA environment PKI server certificates are stored in an NSS database at `/etc/pki/pki-tomcat/alias` and the passwords for the NSS database are stored at `/etc/pki/pki-tomcat/password.conf`.
+In IPA environment PKI server certificates are stored in an NSS database at `/etc/pki/pki-tomcat/alias` and the password for the NSS database is stored at `/etc/pki/pki-tomcat/alias/pwdfile.txt`.
 
-A copy of CA certificates is stored at `/root/cacert.p12`. A copy of KRA certificates is stored at `/root/kracert.p12`.
+The CA certificates are also stored at `/root/cacert.p12`. The KRA certificates are also stored at `/root/kracert.p12`.
 
 To display PKI server certificates:
 
@@ -52,7 +52,7 @@ $ pki -d /etc/pki/pki-tomcat/alias nss-cert-find
 To display PKI server keys:
 
 ----
-$ pki -d /etc/pki/pki-tomcat/alias -f /etc/pki/pki-tomcat/password.conf nss-key-find
+$ pki -d /etc/pki/pki-tomcat/alias -C /etc/pki/pki-tomcat/alias/pwdfile.txt nss-key-find
   Key ID: 0xdba68452013b87566aa4c3e45fb662c8716a3857
   Algorithm: RSA
 
@@ -71,7 +71,7 @@ $ pki -d /etc/pki/pki-tomcat/alias -f /etc/pki/pki-tomcat/password.conf nss-key-
 
 # CA Admin Certificate
 
-In IPA environment the CA admin certificate is stored in `/root/.dogtag/pki-tomcat/ca_admin.cert`. The certificate and key is also stored at `/root/ca-agent.p12`.
+In IPA environment the CA admin certificate is stored in `/root/.dogtag/pki-tomcat/ca_admin.cert`. The certificate and key are also stored at `/root/ca-agent.p12`.
 
 To display the CA admin certificate:
 
