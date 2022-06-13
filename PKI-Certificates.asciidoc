@@ -71,7 +71,7 @@ $ pki -d /etc/pki/pki-tomcat/alias -f /etc/pki/pki-tomcat/password.conf nss-key-
 
 # CA Admin Certificate
 
-In IPA environment the CA admin certificate is stored in `/root/.dogtag/pki-tomcat/ca_admin.cert`.
+In IPA environment the CA admin certificate is stored in `/root/.dogtag/pki-tomcat/ca_admin.cert`. The `/root/ca-agent.p12`.
 
 To display the CA admin certificate:
 
