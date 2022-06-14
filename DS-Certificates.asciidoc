@@ -20,11 +20,3 @@ $ pki -d /etc/dirsrv/slapd-EXAMPLE-COM nss-cert-find
   Not Valid After: Thu Jun 13 20:06:24 UTC 2024
   Trust Flags: u,u,u
 ----
-
-To display the DS keys:
-
-----
-$ pki -d /etc/dirsrv/slapd-EXAMPLE-COM -C /etc/dirsrv/slapd-EXAMPLE-COM/pwdfile.txt nss-key-find
-  Key ID: 0x96b2e8b77434efc7620318a4e1a2b4230a2677fd
-  Algorithm: RSA
-----
