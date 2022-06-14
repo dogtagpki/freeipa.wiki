@@ -7,66 +7,56 @@ The CA certificates are also stored at `/root/cacert.p12`. The KRA certificates 
 To display PKI server certificates:
 
 ----
-$ pki -d /etc/pki/pki-tomcat/alias nss-cert-find
+$ pki-server cert-find
+  Cert ID: ca_signing
   Nickname: caSigningCert cert-pki-ca
+  Token: internal
   Serial Number: 0x1
   Subject DN: CN=Certificate Authority,O=EXAMPLE.COM
   Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
-  Not Valid Before: Mon Jun 13 21:11:10 UTC 2022
-  Not Valid After: Fri Jun 13 21:11:10 UTC 2042
+  Not Valid Before: Tue Jun 14 18:26:28 2022
+  Not Valid After: Sat Jun 14 18:26:28 2042
   Trust Flags: CTu,Cu,Cu
 
+  Cert ID: ca_ocsp_signing
   Nickname: ocspSigningCert cert-pki-ca
+  Token: internal
   Serial Number: 0x2
   Subject DN: CN=OCSP Subsystem,O=EXAMPLE.COM
   Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
-  Not Valid Before: Mon Jun 13 21:11:15 UTC 2022
-  Not Valid After: Sun Jun 02 21:11:15 UTC 2024
+  Not Valid Before: Tue Jun 14 18:26:33 2022
+  Not Valid After: Mon Jun 03 18:26:33 2024
   Trust Flags: u,u,u
 
-  Nickname: subsystemCert cert-pki-ca
-  Serial Number: 0x4
-  Subject DN: CN=CA Subsystem,O=EXAMPLE.COM
-  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
-  Not Valid Before: Mon Jun 13 21:11:25 UTC 2022
-  Not Valid After: Sun Jun 02 21:11:25 UTC 2024
-  Trust Flags: u,u,u
-
-  Nickname: auditSigningCert cert-pki-ca
-  Serial Number: 0x5
-  Subject DN: CN=CA Audit,O=EXAMPLE.COM
-  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
-  Not Valid Before: Mon Jun 13 21:11:30 UTC 2022
-  Not Valid After: Sun Jun 02 21:11:30 UTC 2024
-  Trust Flags: u,u,Pu
-
+  Cert ID: sslserver
   Nickname: Server-Cert cert-pki-ca
+  Token: internal
   Serial Number: 0x3
   Subject DN: CN=ipa.example.com,O=EXAMPLE.COM
   Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
-  Not Valid Before: Mon Jun 13 21:11:20 UTC 2022
-  Not Valid After: Sun Jun 02 21:11:20 UTC 2024
+  Not Valid Before: Tue Jun 14 18:26:38 2022
+  Not Valid After: Mon Jun 03 18:26:38 2024
   Trust Flags: u,u,u
-----
 
-To display PKI server keys:
+  Cert ID: subsystem
+  Nickname: subsystemCert cert-pki-ca
+  Token: internal
+  Serial Number: 0x4
+  Subject DN: CN=CA Subsystem,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Tue Jun 14 18:26:43 2022
+  Not Valid After: Mon Jun 03 18:26:43 2024
+  Trust Flags: u,u,u
 
-----
-$ pki -d /etc/pki/pki-tomcat/alias -C /etc/pki/pki-tomcat/alias/pwdfile.txt nss-key-find
-  Key ID: 0xdba68452013b87566aa4c3e45fb662c8716a3857
-  Algorithm: RSA
-
-  Key ID: 0x075f9fc5149d9b1287d2c56d9970aea40ed97ca0
-  Algorithm: RSA
-
-  Key ID: 0xcf5b25b8a97922c3890c3254a175804ba2bd6d48
-  Algorithm: RSA
-
-  Key ID: 0x8e7c23de7a25550be904ab0bccde801615b6f546
-  Algorithm: RSA
-
-  Key ID: 0xe654d587ca78d48f6cfacf9afff6fda0edef2b6f
-  Algorithm: RSA
+  Cert ID: ca_audit_signing
+  Nickname: auditSigningCert cert-pki-ca
+  Token: internal
+  Serial Number: 0x5
+  Subject DN: CN=CA Audit,O=EXAMPLE.COM
+  Issuer DN: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Valid Before: Tue Jun 14 18:26:49 2022
+  Not Valid After: Mon Jun 03 18:26:49 2024
+  Trust Flags: u,u,Pu
 ----
 
 # CA Admin Certificate
