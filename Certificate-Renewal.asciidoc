@@ -1,0 +1,6 @@
+= Overview =
+
+The certificate renewal code is stored in the following files:
+
+* link:https://github.com/freeipa/freeipa/blob/master/install/restart_scripts/renew_ca_cert[install/restart_scripts/renew_ca_cert]
+* link:https://github.com/freeipa/freeipa/blob/master/install/restart_scripts/renew_ra_cert[install/restart_scripts/renew_ra_cert]
