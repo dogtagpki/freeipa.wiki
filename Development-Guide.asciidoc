@@ -1,1 +1,2 @@
 * link:Plugins[Plugins]
+* link:Password-Vault[Password Vault]
