@@ -1,3 +1,15 @@
+= Overview =
+
+This page describes the process to set up IPA for PKI development and testing. To set up IPA for production please refer to the official link:http://www.freeipa.org/page/Documentation[IPA documentation].
+
+For older IPA versions see the following pages:
+
+* link:https://www.dogtagpki.org/wiki/IPA_3.0_Installation[IPA 3.0 Installation]
+* link:https://www.dogtagpki.org/wiki/IPA_4.2_Installation[IPA 4.2 Installation]
+* link:https://www.dogtagpki.org/wiki/IPA_4.3_Installation[IPA 4.3 Installation]
+* link:https://www.dogtagpki.org/wiki/IPA_4.4_Installation[IPA 4.4 Installation]
+* link:https://www.dogtagpki.org/wiki/IPA_4.7_Installation[IPA 4.7 Installation]
+
 = Installing IPA Server =
 
 To install IPA server with CA and KRA:
@@ -25,3 +37,13 @@ $ pki client-cert-import \
     --pkcs12 /root/ca-agent.p12 \
     --pkcs12-password Secret.123
 ----
+
+= See Also =
+
+* link:https://www.freeipa.org/page/Quick_Start_Guide[Quick Start Guide]
+* link:http://www.freeipa.org/page/V4/Replica_Setup[IPA Replica Setup]
+* link:https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Identity_Management_Guide/index.html[RHEL 6 - Identity Management Guide]
+* link:https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Linux_Domain_Identity_Authentication_and_Policy_Guide/migrating-ipa-proc.html[RHEL 7 - Linux Domain Identity Authentication and Policy Guide]
+* link:https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/installing_identity_management/index#installing-an-ipa-server-with-integrated-dns_installing-identity-management[RHEL 8 - Installing an IdM server: With integrated DNS, with an integrated CA as the root CA]
+* link:https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/installing_identity_management/index#installing-an-ipa-client-basic-scenario_installing-identity-management[RHEL 8 - Installing an IdM client: Basic scenario]
+* link:https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/installing_identity_management/index#installing-an-ipa-replica_installing-identity-management[RHEL 8 - Installing an IdM replica]
