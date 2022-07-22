@@ -1,5 +1,5 @@
 * link:Plugins[Plugins]
 * link:Certificate-Renewal[Certificate Renewal]
-* link:Password-Vault[Password Vault]
+* link:Password-Vault-Development[Password Vault Development]
 * link:Cloning[Cloning]
 * link:Packaging[Packaging]
