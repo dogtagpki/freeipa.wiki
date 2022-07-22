@@ -2,3 +2,4 @@
 * link:PKI-Certificates[PKI Certificates]
 * link:HTTPD-Certificates[HTTPD Certificates]
 * link:CRL-Publishing[CRL Publishing]
+* link:Password-Vault[Password Vault]
