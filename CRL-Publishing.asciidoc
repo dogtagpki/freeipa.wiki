@@ -53,3 +53,7 @@ ca.crl.MasterCRL.enableCRLCache=false
 ca.crl.MasterCRL.enableCRLUpdates=false
 ca.listenToCloneModifications=false
 ----
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/wiki/Configuring-CRL-Publishing[Configuring CRL Publishing]
