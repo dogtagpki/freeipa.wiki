@@ -1,0 +1,16 @@
+= PKI-related Plugins =
+
+* https://github.com/freeipa/freeipa/blob/master/ipapython/dogtag.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtag.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ca.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/certs.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/kra.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/krainstance.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ipa_cacert_manage.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ipa_cert_fix.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ipa_crlgen_manage.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ipa_kra_install.py
+* https://github.com/freeipa/freeipa/blob/master/ipaserver/plugins/dogtag.py
