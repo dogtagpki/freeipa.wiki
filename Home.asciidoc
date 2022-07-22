@@ -1,6 +1,6 @@
 = Overview =
 
-This repository contains changes to FreeIPA to support link:https://github.com/dogtagpki/pki[Dogtag PKI]. The changes may or may not be merged upstream. For general usage please use the upstream link:https://github.com/freeipa/freeipa[FreeIPA] instead.
+This repository contains changes to FreeIPA to support link:https://github.com/dogtagpki/pki[Dogtag PKI] development. The changes may or may not be merged upstream. For general usage please use the upstream link:https://github.com/freeipa/freeipa[FreeIPA] instead.
 
 = Documentation =
 
