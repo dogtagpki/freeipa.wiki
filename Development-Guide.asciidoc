@@ -6,3 +6,4 @@
 * link:Cloning[Cloning]
 * link:Packaging[Packaging]
 * link:SCEP[SCEP]
+* link:https://bugzilla.redhat.com/show_bug.cgi?id=1405935[Bug #1405935: Support in IPA for HSM boxes]
