@@ -142,7 +142,11 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 = Creating ACIs for admin =
 
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L608[DogtagInstance..add_ipaca_aci()].
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L608[DogtagInstance.add_ipaca_aci()].
+
+= Creating installation admin user =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L745[DogtagInstance.setup_admin()].
 
 = Creating certificate server user =
 
