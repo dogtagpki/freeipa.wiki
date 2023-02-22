@@ -136,6 +136,10 @@ It creates the following entries:
 * `cn=ipaca,cn=ldbm database,cn=plugins,cn=config`
 * `cn=o\=ipaca,cn=mapping tree,cn=config`
 
+= Setting up initial replication =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1239[CAInstance.__setup_replication()].
+
 = Creating certificate server user =
 
 Create pkiuser user and group with home directory `/var/lib`.
