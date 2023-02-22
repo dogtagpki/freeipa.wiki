@@ -189,9 +189,15 @@ It creates `CS.cfg.ipabkp`.
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L670[CAInstance.add_ipa_wait()].
 
-It adds `ipa-pki-wait-running` to `pki-tomcatd` service.
+It adds `ipa-pki-wait-running` into `pki-tomcatd` service.
 
-It calls `systemdctl daemon-reload`.
+Then it calls `systemdctl daemon-reload`.
+
+= Secure AJP connector =
+
+This step is defined in https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L351[DogtagInstance.secure_ajp_connector()].
+
+It updates AJP connector to use a password protection.
 
 = Disabling nonces =
 
