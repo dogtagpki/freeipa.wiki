@@ -273,7 +273,14 @@ See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.
 
 = Authorizing RA to modify profiles =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L1541.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1868[CAInstance.configure_profiles_acl()].
+
+It allow the Certificate Manager Agents group to modify profiles by adding the following ACL entries:
+
+----
+certServer.profile.configuration:read,modify:allow (read,modify) group="Certificate Manager Agents":Certificate Manager agents may modify (create/update/delete) and read profiles
+certServer.ca.account:login,logout:allow (login,logout) user="anybody":Anybody can login and logout
+----
 
 = Authorizing RA to manage lightweight CAs =
 
