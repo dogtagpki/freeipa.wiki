@@ -233,7 +233,17 @@ It sets `NSS_ENABLE_PKIX_VERIFY=1` in `/etc/sysconfig/pki-tomcat` on Fedora and 
 
 = Starting certificate server instance =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L165.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L242[DogtagInstance.start_instance()].
+
+It calls:
+
+----
+$ systemctl start pki-tomcatd@pki-tomcat
+----
+
+= Finalizing replication settings =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1246[CAInstance.finalize_replica_config()].
 
 = Configure certmonger for renewals =
 
