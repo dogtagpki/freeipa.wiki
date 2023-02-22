@@ -264,11 +264,15 @@ To do this it bends over backwards a bit by modifying the way typical certificat
 
 = Importing RA key =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L738.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L772[CAInstance.__import_ra_key()].
 
 = Importing RA certificate from PKCS #12 file =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L704.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L738[CAInstance.__import_ra_cert()].
+
+This is used when setting up replication.
+
+Cloned RAs will use the same RA agent cert as the master so we need to import from a PKCS#12 file.
 
 = Setting audit signing renewal to 2 years =
 
