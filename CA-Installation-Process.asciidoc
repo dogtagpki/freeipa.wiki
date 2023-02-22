@@ -290,7 +290,9 @@ It gets the CA chain from Dogtag NSS database and writes it to `/etc/ipa/ca.crt`
 
 = Adding RA agent as a trusted user =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L756.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L786[CAInstance.__create_ca_agent()].
+
+It creates CA agent, assigns a certificate, and adds the user to the appropriate groups for accessing CA services.
 
 = Authorizing RA to modify profiles =
 
