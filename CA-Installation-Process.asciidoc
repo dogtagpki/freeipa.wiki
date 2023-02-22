@@ -247,7 +247,9 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 = Configure certmonger for renewals =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L246.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L470[DogtagInstance.configure_certmonger_renewal_helpers()].
+
+It creates a new CA type for `certmonger` that will retrieve updated certificates from the Dogtag master server.
 
 = Requesting RA certificate from CA =
 
@@ -320,8 +322,6 @@ It runs link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/50
 = Destroying installation admin user =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L805[DogtagInstance.teardown_admin()].
-
-= Configure certmonger for renewals =
 
 = Configure certificate renewals =
 
