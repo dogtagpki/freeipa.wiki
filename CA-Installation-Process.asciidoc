@@ -129,7 +129,8 @@ The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1208[CAInstance.__create_ds_db()].
 
-This step creates PKI database. It is needed when `pkispawn` option `pki_ds_create_new_db` is set to `False`.
+This step creates PKI database.
+It is needed when `pkispawn` option `pki_ds_create_new_db` is set to `False`.
 
 It creates the following entries:
 
@@ -153,6 +154,11 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 Create pkiuser user and group with home directory `/var/lib`.
 
 = Configuring certificate server instance =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L515[CAInstance.__spawn_instance()].
+
+This step creates and configures a new CA instance using `pkispawn`.
+It creates the config file with IPA specific parameters and passes it to the base class to call `pkispawn`.
 
 See also:
 
