@@ -140,6 +140,10 @@ It creates the following entries:
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1239[CAInstance.__setup_replication()].
 
+= Creating ACIs for admin =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L608[DogtagInstance..add_ipaca_aci()].
+
 = Creating certificate server user =
 
 Create pkiuser user and group with home directory `/var/lib`.
