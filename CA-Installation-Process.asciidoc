@@ -231,10 +231,6 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 It sets `NSS_ENABLE_PKIX_VERIFY=1` in `/etc/sysconfig/pki-tomcat` on Fedora and in `/etc/default/pki-tomcat` on Debian.
 
-= Destroying installation admin user =
-
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L168.
-
 = Starting certificate server instance =
 
 See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L165.
@@ -310,6 +306,10 @@ It checks the `ou=authorities,ou=ca,o=ipaca` entry in DS.
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1346[CAInstance.__dogtag10_migration()].
 
 It runs link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/50-dogtag10-migration.update[50-dogtag10-migration.update] in DS.
+
+= Destroying installation admin user =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L805[DogtagInstance.teardown_admin()].
 
 = Configure certmonger for renewals =
 
