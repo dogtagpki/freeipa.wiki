@@ -185,6 +185,14 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 It creates `CS.cfg.ipabkp`.
 
+= Adding ipa-pki-wait-running =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L670[CAInstance.add_ipa_wait()].
+
+It adds `ipa-pki-wait-running` to `pki-tomcatd` service.
+
+It calls `systemdctl daemon-reload`.
+
 = Disabling nonces =
 
 See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L689:
