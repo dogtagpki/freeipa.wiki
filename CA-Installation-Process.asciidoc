@@ -2,7 +2,128 @@
 
 This page describes the process to install CA in IPA.
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L326.
+The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L339[CAInstance.configure_instance()]:
+----
+        # Determine if we are installing as an externally-signed CA and
+        # what stage we're in.
+        if csr_file is not None:
+            self.csr_file = csr_file
+            self.external = 1
+        elif cert_file is not None:
+            self.cert_file = cert_file
+            self.cert_chain_file = cert_chain_file
+            self.external = 2
+
+        if self.clone:
+            has_ra_cert = os.path.exists(paths.RA_AGENT_PEM)
+        else:
+            has_ra_cert = False
+
+        if not ra_only:
+            if promote:
+                # Setup Database
+                self.step("creating certificate server db", self.__create_ds_db)
+                self.step("setting up initial replication", self.__setup_replication)
+                self.step("creating ACIs for admin", self.add_ipaca_aci)
+                self.step("creating installation admin user", self.setup_admin)
+            self.step("configuring certificate server instance",
+                      self.__spawn_instance)
+            # Config file and ACL modifications require either restart or
+            # offline update of Dogtag.
+            self.step("stopping certificate server instance to update CS.cfg",
+                      self.stop_instance)
+            self.step("backing up CS.cfg", self.safe_backup_config)
+            self.step("Add ipa-pki-wait-running", self.add_ipa_wait)
+            self.step("secure AJP connector", self.secure_ajp_connector)
+            self.step("reindex attributes", self.reindex_task)
+            self.step("exporting Dogtag certificate store pin",
+                      self.create_certstore_passwdfile)
+            self.step("disabling nonces", self.__disable_nonce)
+            self.step("set up CRL publishing", self.__enable_crl_publish)
+            self.step("enable PKIX certificate path discovery and validation",
+                      self.enable_pkix)
+            self.step("authorizing RA to modify profiles",
+                      configure_profiles_acl)
+            self.step("authorizing RA to manage lightweight CAs",
+                      configure_lightweight_ca_acls)
+            self.step("Ensure lightweight CAs container exists",
+                      ensure_lightweight_cas_container)
+            self.step(
+                "Ensuring backward compatibility",
+                self.__dogtag10_migration)
+            if promote:
+                self.step("destroying installation admin user",
+                          self.teardown_admin)
+            # Materialize config changes and new ACLs
+            self.step("starting certificate server instance",
+                      self.start_instance)
+            if promote:
+                self.step("Finalize replication settings",
+                          self.finalize_replica_config)
+        # Step 1 of external is getting a CSR so we don't need to do these
+        # steps until we get a cert back from the external CA.
+        if self.external != 1:
+            if not has_ra_cert:
+                self.step("configure certmonger for renewals",
+                          self.configure_certmonger_renewal_helpers)
+                if not self.clone:
+                    self.step("requesting RA certificate from CA", self.__request_ra_certificate)
+                elif promote:
+                    self.step("Importing RA key", self.__import_ra_key)
+                else:
+                    self.step("importing RA certificate from PKCS #12 file",
+                              self.__import_ra_cert)
+            if not ra_only:
+                if not self.clone:
+                    self.step("publishing the CA certificate",
+                              self.__export_ca_chain)
+                    self.step("adding RA agent as a trusted user", self.__create_ca_agent)
+                self.step("configure certificate renewals", self.configure_renewal)
+                self.step("Configure HTTP to proxy connections",
+                          self.http_proxy)
+                self.step("updating IPA configuration", update_ipa_conf)
+                self.step("enabling CA instance", self.__enable_instance)
+                if not promote:
+                    if self.clone:
+                        # DL0 workaround; see docstring of __expose_ca_in_ldap
+                        self.step("exposing CA instance on LDAP",
+                                  self.__expose_ca_in_ldap)
+
+                    self.step("importing IPA certificate profiles",
+                              import_included_profiles)
+                    self.step("migrating certificate profiles to LDAP",
+                              migrate_profiles_to_ldap)
+                    self.step("adding default CA ACL", ensure_default_caacl)
+                    self.step("adding 'ipa' CA entry", ensure_ipa_authority_entry)
+                    if not self.clone:
+                        self.step("Recording random serial number state",
+                                  self.__store_random_serial_number_state)
+                else:
+                    # Re-import profiles in the promote case to pick up any
+                    # that will only be triggered by an upgrade.
+                    self.step("importing IPA certificate profiles",
+                              import_included_profiles)
+
+                self.step("configuring certmonger renewal for lightweight CAs",
+                          self.add_lightweight_ca_tracking_requests)
+                if minimum_acme_support():
+                    self.step("deploying ACME service", self.setup_acme)
+
+        if ra_only:
+            runtime = None
+        else:
+            runtime = 180
+
+        try:
+            self.start_creation(runtime=runtime)
+        finally:
+            if self.external == 1:
+                # Don't remove client DB in external CA step 1
+                # https://pagure.io/freeipa/issue/7742
+                logger.debug("Keep pkispawn files for step 2")
+            else:
+                self.clean_pkispawn_files()
+----
 
 = Creating certificate server user =
 
