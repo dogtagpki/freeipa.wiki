@@ -284,7 +284,9 @@ See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginsta
 
 = Publishing the CA certificate =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L802.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L832[CAInstance.__export_ca_chain()].
+
+It gets the CA chain from Dogtag NSS database and writes it to `/etc/ipa/ca.crt`.
 
 = Adding RA agent as a trusted user =
 
