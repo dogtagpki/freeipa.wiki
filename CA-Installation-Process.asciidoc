@@ -125,6 +125,17 @@ The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/
                 self.clean_pkispawn_files()
 ----
 
+= Creating certificate server database =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1208[CAInstance.__create_ds_db()].
+
+This step creates PKI database. It is needed when `pkispawn` option `pki_ds_create_new_db` is set to `False`.
+
+It creates the following entries:
+
+* `cn=ipaca,cn=ldbm database,cn=plugins,cn=config`
+* `cn=o\=ipaca,cn=mapping tree,cn=config`
+
 = Creating certificate server user =
 
 Create pkiuser user and group with home directory `/var/lib`.
