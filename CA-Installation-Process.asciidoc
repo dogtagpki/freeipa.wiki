@@ -227,9 +227,9 @@ It enables file-based CRL publishing and disable LDAP publishing.
 
 = Enable PKIX certificate path discovery and validation =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L699:
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L733[CAInstance.enable_pkix()].
 
-* Set `NSS_ENABLE_PKIX_VERIFY=1`
+It sets `NSS_ENABLE_PKIX_VERIFY=1` in `/etc/sysconfig/pki-tomcat` on Fedora and in `/etc/default/pki-tomcat` on Debian.
 
 = Destroying installation admin user =
 
