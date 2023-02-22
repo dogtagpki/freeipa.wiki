@@ -299,6 +299,12 @@ certServer.ca.authorities:delete:allow (delete) group="Administrators":Administr
 certServer.ca.authorities:create,modify,delete:allow (create,modify,delete) group="Certificate Manager Agents":Certificate Manager Agents may manage lightweight authorities
 ----
 
+= Ensuring lightweight CAs container exists =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1779[CAInstance.ensure_lightweight_cas_container()].
+
+It checks the `ou=authorities,ou=ca,o=ipaca` entry in DS.
+
 = Configure certmonger for renewals =
 
 = Configure certificate renewals =
