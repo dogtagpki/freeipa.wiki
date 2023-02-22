@@ -171,7 +171,13 @@ See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.
 
 = Stopping certificate server instance to update CS.cfg =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L168.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L245[DogtagInstance.stop_instance()].
+
+It calls:
+
+----
+$ systemctl stop pki-tomcatd@pki-tomcat
+----
 
 = Backing up CS.cfg =
 
