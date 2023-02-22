@@ -253,7 +253,14 @@ It creates a new CA type for `certmonger` that will retrieve updated certificate
 
 = Requesting RA certificate from CA =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L828.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L858[CAInstance.__request_ra_certificate()].
+
+It requests the IPA RA certificate from Dogtag.
+
+Dogtag automatically generates an admin certificate that in a usual deployment would be used in the UI to handle administrative duties.
+IPA does not use this certificate except as a bootstrap to generate the RA.
+
+To do this it bends over backwards a bit by modifying the way typical certificates are retrieved using `certmonger` by forcing it to call `dogtag-submit` directly.
 
 = Importing RA key =
 
