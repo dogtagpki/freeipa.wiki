@@ -305,6 +305,12 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 It checks the `ou=authorities,ou=ca,o=ipaca` entry in DS.
 
+= Ensuring backward compatibility =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1346[CAInstance.__dogtag10_migration()].
+
+It runs link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/50-dogtag10-migration.update[50-dogtag10-migration.update] in DS.
+
 = Configure certmonger for renewals =
 
 = Configure certificate renewals =
