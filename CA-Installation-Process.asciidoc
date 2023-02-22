@@ -181,7 +181,9 @@ $ systemctl stop pki-tomcatd@pki-tomcat
 
 = Backing up CS.cfg =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L648.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L684[CAInstance.safe_backup_config()].
+
+It creates `CS.cfg.ipabkp`.
 
 = Disabling nonces =
 
