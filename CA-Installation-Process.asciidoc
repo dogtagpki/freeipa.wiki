@@ -165,10 +165,6 @@ See also:
 * link:https://www.dogtagpki.org/wiki/IPA_PKI_10_CA_Installation[IPA PKI 10 CA Installation]
 * link:https://www.dogtagpki.org/wiki/IPA_PKI_9_CA_Installation[IPA PKI 9 CA Installation]
 
-= Exporting Dogtag certificate store PIN =
-
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L661.
-
 = Stopping certificate server instance to update CS.cfg =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L245[DogtagInstance.stop_instance()].
@@ -195,7 +191,7 @@ Then it calls `systemdctl daemon-reload`.
 
 = Secure AJP connector =
 
-This step is defined in link.https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L351[DogtagInstance.secure_ajp_connector()].
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L351[DogtagInstance.secure_ajp_connector()].
 
 It updates AJP connector to use a password protection.
 
@@ -208,6 +204,12 @@ It reindexes ipaca entries.
 `pkispawn` sometimes does not run its indextasks.
 This leads to slow unindexed filters on attributes such as `description`, which is used to log in with a certificate.
 This task explicitly reindexes attribute that should have been reindexed by CA's `indextasks.ldif`.
+
+= Exporting Dogtag certificate store PIN =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L697[CAInstance.create_certstore_passwdfile()].
+
+This step creates a `pwdfile.txt` file in the Dogtag certificate store so that this file can be assumed and used for NSSDatabase/CertDB operations in `certutil` calls.
 
 = Disabling nonces =
 
