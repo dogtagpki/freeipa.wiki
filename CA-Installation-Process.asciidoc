@@ -195,9 +195,19 @@ Then it calls `systemdctl daemon-reload`.
 
 = Secure AJP connector =
 
-This step is defined in https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L351[DogtagInstance.secure_ajp_connector()].
+This step is defined in link.https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L351[DogtagInstance.secure_ajp_connector()].
 
 It updates AJP connector to use a password protection.
+
+= Reindex attributes =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L822[DogtagInstance.reindex_task()].
+
+It reindexes ipaca entries.
+
+`pkispawn` sometimes does not run its indextasks.
+This leads to slow unindexed filters on attributes such as `description`, which is used to log in with a certificate.
+This task explicitly reindexes attribute that should have been reindexed by CA's `indextasks.ldif`.
 
 = Disabling nonces =
 
