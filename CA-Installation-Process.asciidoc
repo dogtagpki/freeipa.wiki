@@ -213,9 +213,9 @@ This step creates a `pwdfile.txt` file in the Dogtag certificate store so that t
 
 = Disabling nonces =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L689:
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L724[CAInstance.__disable_nonce()].
 
-* Set `ca.enableNonces=false`
+It sets `ca.enableNonces` to `false` in `CS.cfg`.
 
 = Set up CRL publishing =
 
