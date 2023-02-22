@@ -219,7 +219,9 @@ It sets `ca.enableNonces` to `false` in `CS.cfg`.
 
 = Set up CRL publishing =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L937.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L968[CAInstance.__enable_crl_publish()].
+
+It enables file-based CRL publishing and disable LDAP publishing.
 
 = Enable PKIX certificate path discovery and validation =
 
