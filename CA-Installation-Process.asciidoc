@@ -275,7 +275,9 @@ See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1868[CAInstance.configure_profiles_acl()].
 
-It allow the Certificate Manager Agents group to modify profiles by adding the following ACL entries:
+It allows the Certificate Manager Agents group to modify profiles.
+
+It adds the following ACL entries:
 
 ----
 certServer.profile.configuration:read,modify:allow (read,modify) group="Certificate Manager Agents":Certificate Manager agents may modify (create/update/delete) and read profiles
@@ -284,7 +286,18 @@ certServer.ca.account:login,logout:allow (login,logout) user="anybody":Anybody c
 
 = Authorizing RA to manage lightweight CAs =
 
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L1556.
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1883[CAInstance.configure_lightweight_ca_acls()].
+
+It allows Certificate Manager Agents to manage lightweight CAs.
+
+It adds the following ACL entries:
+
+----
+certServer.ca.authorities:list,read':allow (list,read) user="anybody":Anybody may list and read lightweight authorities
+certServer.ca.authorities:create,modify:allow (create,modify) group="Administrators":Administrators may create and modify lightweight authorities
+certServer.ca.authorities:delete:allow (delete) group="Administrators":Administrators may delete lightweight authorities
+certServer.ca.authorities:create,modify,delete:allow (create,modify,delete) group="Certificate Manager Agents":Certificate Manager Agents may manage lightweight authorities
+----
 
 = Configure certmonger for renewals =
 
