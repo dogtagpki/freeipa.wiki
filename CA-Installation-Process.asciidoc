@@ -242,7 +242,7 @@ It sets `ca.enableNonces` to `false` in `CS.cfg`.
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L968[CAInstance.__enable_crl_publish()].
 
-It enables file-based CRL publishing and disable LDAP publishing.
+It enables link:https://github.com/dogtagpki/pki/wiki/Publishing-CRL-to-File-System[file-based CRL publishing] and disable link:https://github.com/dogtagpki/pki/wiki/Publishing-CRL-to-LDAP-Server[LDAP publishing].
 
 = Enable PKIX certificate path discovery and validation =
 
