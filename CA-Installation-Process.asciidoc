@@ -185,6 +185,14 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 It adds `ipa-pki-wait-running` into `pki-tomcatd` service.
 
+It creates `/etc/systemd/system/pki-tomcatd@pki-tomcat.service.d/ipa.conf` that contains:
+
+----
+[Service]
+Environment=LC_ALL=C.UTF-8
+ExecStartPost=/usr/libexec/ipa/ipa-pki-wait-running
+----
+
 Then it calls `systemdctl daemon-reload`.
 
 = Secure AJP connector =
