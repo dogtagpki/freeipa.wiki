@@ -224,7 +224,7 @@ It reindexes ipaca entries.
 
 `pkispawn` sometimes does not run its indextasks.
 This leads to slow unindexed filters on attributes such as `description`, which is used to log in with a certificate.
-This task explicitly reindexes attribute that should have been reindexed by CA's `indextasks.ldif`.
+This task explicitly reindexes attribute that should have been reindexed by CA's link:https://github.com/dogtagpki/pki/blob/master/base/ca/database/ds/indextasks.ldif[indextasks.ldif].
 
 = Exporting Dogtag certificate store PIN =
 
