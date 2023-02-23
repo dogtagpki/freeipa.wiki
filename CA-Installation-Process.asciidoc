@@ -411,7 +411,52 @@ It gets the CA chain from Dogtag NSS database and writes it to `/etc/ipa/ca.crt`
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L786[CAInstance.__create_ca_agent()].
 
-It creates CA agent, assigns a certificate, and adds the user to the appropriate groups for accessing CA services.
+It creates RA agent:
+
+----
+dn: uid=ipara,ou=People,o=ipaca
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: cmsuser
+uid: ipara
+sn: ipara
+cn: ipara
+userType: agentType
+userState: 1
+----
+
+assigns the RA agent certificate:
+
+----
+dn: uid=ipara,ou=People,o=ipaca
+changetype: modify
+add: userCertificate
+userCertificate: <cert data>
+-
+add: description
+description: 2;<serial number>;<issuer DN>;<subject DN>
+----
+
+and adds the user to the appropriate groups for accessing CA services:
+
+----
+dn: cn=Certificate Manager Agents,ou=groups,o=ipaca
+changetype: modify
+add: uniqueMember
+uniqueMember: uid=ipara,ou=People,o=ipaca
+
+dn: cn=Registration Manager Agents,ou=groups,o=ipaca
+changetype: modify
+add: uniqueMember
+uniqueMember: uid=ipara,ou=People,o=ipaca
+
+dn: cn=Security Domain Administrators,ou=groups,o=ipaca
+changetype: modify
+add: uniqueMember
+uniqueMember: uid=ipara,ou=People,o=ipaca
+----
 
 = Configure certificate renewals =
 
