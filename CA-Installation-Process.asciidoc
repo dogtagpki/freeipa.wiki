@@ -229,7 +229,7 @@ $ systemctl stop pki-tomcatd@pki-tomcat
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L684[CAInstance.safe_backup_config()].
 
-It creates `CS.cfg.ipabkp`.
+It copies `/var/lib/pki/pki-tomcat/conf/ca/CS.cfg` into `/var/lib/pki/pki-tomcat/conf/ca/CS.cfg.ipabkp`.
 
 = Adding ipa-pki-wait-running =
 
