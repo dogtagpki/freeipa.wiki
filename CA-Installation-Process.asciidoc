@@ -327,7 +327,7 @@ It allows `Certificate Manager Agents` to manage lightweight CAs.
 It adds the following ACL entries:
 
 ----
-certServer.ca.authorities:list,read':allow (list,read) user="anybody":Anybody may list and read lightweight authorities
+certServer.ca.authorities:list,read:allow (list,read) user="anybody":Anybody may list and read lightweight authorities
 certServer.ca.authorities:create,modify:allow (create,modify) group="Administrators":Administrators may create and modify lightweight authorities
 certServer.ca.authorities:delete:allow (delete) group="Administrators":Administrators may delete lightweight authorities
 certServer.ca.authorities:create,modify,delete:allow (create,modify,delete) group="Certificate Manager Agents":Certificate Manager Agents may manage lightweight authorities
