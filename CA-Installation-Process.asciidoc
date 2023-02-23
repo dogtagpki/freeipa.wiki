@@ -230,7 +230,7 @@ This task explicitly reindexes attribute that should have been reindexed by CA's
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L697[CAInstance.create_certstore_passwdfile()].
 
-This step creates a `pwdfile.txt` file in the Dogtag certificate store so that this file can be assumed and used for NSSDatabase/CertDB operations in `certutil` calls.
+This step creates `/etc/pki/pki-tomcat/alias/pwdfile.txt` file so that this file can be assumed and used for `certutil` operations.
 
 = Disabling nonces =
 
