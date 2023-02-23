@@ -570,6 +570,13 @@ It saves the Random Serial Number (RSN) version.
 This is intended to add flexibility in case RSN bumps another version in dogtag.
 For now we only support v3 or no randomization (0).
 
+----
+dn: cn=ipa,cn=cas,cn=ca,dc=example,dc=com
+changetype: modify
+replace: ipaCaRandomSerialNumberVersion
+ipaCaRandomSerialNumberVersion: <version>
+----
+
 = Configuring certmonger renewal for lightweight CAs =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1333[CAInstance.add_lightweight_ca_tracking_requests()].
