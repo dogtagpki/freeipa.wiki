@@ -358,6 +358,12 @@ It updates the HTTP proxy file:
 * Debian: `/etc/apache2/conf-enabled/ipa-pki-proxy.conf`
 * SUSE: `/etc/apache2/conf.d/ipa-pki-proxy.conf`
 
+= Updating IPA configuration =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L2340[CAInstance.update_ipa_conf()].
+
+It updates IPA configuration file to ensure that RA plugins are enabled and that CA host points to specified server (or `localhost` if `ca_host=None`).
+
 = Restarting certificate server =
 
 = Migrating certificate profiles to LDAP =
