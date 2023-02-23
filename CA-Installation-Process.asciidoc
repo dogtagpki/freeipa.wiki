@@ -410,3 +410,12 @@ if the `ou=authorities,ou=ca,o=ipaca` container exists.
 
 Therefore, the `ensure_lightweight_cas_container` function must be executed,
 and Dogtag restarted, before executing this function.
+
+= Recording random serial number state =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1581[CAInstance.__store_random_serial_number_state()].
+
+It saves the Random Serial Number (RSN) version.
+
+This is intended to add flexibility in case RSN bumps another version in dogtag.
+For now we only support v3 or no randomization (0).
