@@ -195,11 +195,26 @@ ExecStartPost=/usr/libexec/ipa/ipa-pki-wait-running
 
 Then it calls `systemdctl daemon-reload`.
 
-= Secure AJP connector =
+= Securing AJP connector =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L351[DogtagInstance.secure_ajp_connector()].
 
-It updates AJP connector to use a password protection.
+It updates the AJP connectors in `/etc/pki/pki-tomcat/server.xml` to use a password protection.
+
+----
+<Connector
+    protocol="AJP/1.3"
+    address="127.0.0.1"
+    port="8009"
+    redirectPort="8443"
+    secret="..." />
+<Connector
+    protocol="AJP/1.3"
+    address="::1"
+    port="8009"
+    redirectPort="8443"
+    secret="..." />
+----
 
 = Reindex attributes =
 
