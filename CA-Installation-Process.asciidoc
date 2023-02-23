@@ -393,3 +393,20 @@ Existing profiles are not modified.
 This means that they are neither enabled nor updated when the file on disk has been changed.
 
 = Adding default CA ACL =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L2275[CAInstance.ensure_default_caacl()].
+
+It adds the default CA ACL if missing.
+
+= Adding 'ipa' CA entry =
+
+Tihs step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L2239[CAInstance.ensure_ipa_authority_entry()].
+
+It adds the IPA CA `ipaCa` object if missing.
+
+This requires the "host authority" authority entry to have been created,
+which Dogtag will do automatically upon startup,
+if the `ou=authorities,ou=ca,o=ipaca` container exists.
+
+Therefore, the `ensure_lightweight_cas_container` function must be executed,
+and Dogtag restarted, before executing this function.
