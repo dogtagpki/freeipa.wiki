@@ -248,7 +248,10 @@ It enables link:https://github.com/dogtagpki/pki/wiki/Publishing-CRL-to-File-Sys
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L733[CAInstance.enable_pkix()].
 
-It sets `NSS_ENABLE_PKIX_VERIFY=1` in `/etc/sysconfig/pki-tomcat` on Fedora and in `/etc/default/pki-tomcat` on Debian.
+It sets `NSS_ENABLE_PKIX_VERIFY=1` in:
+
+* Fedora: `/etc/sysconfig/pki-tomcat`
+* Debian: `/etc/default/pki-tomcat`
 
 = Authorizing RA to modify profiles =
 
