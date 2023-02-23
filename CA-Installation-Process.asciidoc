@@ -356,7 +356,18 @@ It runs link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/50
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L805[DogtagInstance.teardown_admin()].
 
-It removes the bootstrap `admin` user.
+It removes the bootstrap `admin` user from all groups:
+
+----
+dn: cn=...,ou=groups,o=ipaca
+uniqueMember: uid=admin,ou=people,o=ipaca
+----
+
+then removes the user itself:
+
+----
+uid=admin,ou=people,o=ipaca
+----
 
 = Starting certificate server instance =
 
