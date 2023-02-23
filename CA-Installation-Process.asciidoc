@@ -340,11 +340,23 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 = Configure certificate renewals =
 
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L510[DogtagInstance.configure_renewal()].
+
+It configure `certmonger` to renew system certificates.
+
 = Configure RA certificate renewal =
 
 = Configure Server-Cert certificate renewal =
 
 = Configure HTTP to proxy connections =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L451[DogtagInstance.http_proxy()].
+
+It updates the HTTP proxy file:
+
+* Fedora: `/etc/httpd/conf.d/ipa-pki-proxy.conf`
+* Debian: `/etc/apache2/conf-enabled/ipa-pki-proxy.conf`
+* SUSE: `/etc/apache2/conf.d/ipa-pki-proxy.conf`
 
 = Restarting certificate server =
 
