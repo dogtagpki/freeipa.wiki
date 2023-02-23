@@ -368,10 +368,28 @@ It updates IPA configuration file to ensure that RA plugins are enabled and that
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1250[CAInstance.__enable_instance()].
 
+= Exposing CA instance on LDAP =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1258[CAInstance.__expose_ca_in_ldap()].
+
+In a case when replica is created on DL0 we need to make sure that query for CA service record of this replica in LDAP will succeed in time of installation.
+This method is needed for sucessfull replica installation on DL0 and should be removed alongside with code for DL0.
+
 = Restarting certificate server =
+
+= Importing IPA certificate profiles =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1970[CAInstance.import_included_profiles()].
 
 = Migrating certificate profiles to LDAP =
 
-= Importing IPA certificate profiles =
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L2095[CAInstance.migrate_profiles_to_ldap()].
+
+This must be run after switching to the `LDAPProfileSubsystem` and restarting the CA.
+
+The profile might already exist, e.g. if a replica was already upgraded, so this case is ignored.
+New/missing profiles are imported into LDAP.
+Existing profiles are not modified.
+This means that they are neither enabled nor updated when the file on disk has been changed.
 
 = Adding default CA ACL =
