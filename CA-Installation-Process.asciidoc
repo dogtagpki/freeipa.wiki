@@ -151,10 +151,6 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L745[DogtagInstance.setup_admin()].
 
-= Creating certificate server user =
-
-Create pkiuser user and group with home directory `/var/lib`.
-
 = Configuring certificate server instance =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L515[CAInstance.__spawn_instance()].
@@ -231,69 +227,6 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 It sets `NSS_ENABLE_PKIX_VERIFY=1` in `/etc/sysconfig/pki-tomcat` on Fedora and in `/etc/default/pki-tomcat` on Debian.
 
-= Starting certificate server instance =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L242[DogtagInstance.start_instance()].
-
-It calls:
-
-----
-$ systemctl start pki-tomcatd@pki-tomcat
-----
-
-= Finalizing replication settings =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1246[CAInstance.finalize_replica_config()].
-
-= Configure certmonger for renewals =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L470[DogtagInstance.configure_certmonger_renewal_helpers()].
-
-It creates a new CA type for `certmonger` that will retrieve updated certificates from the Dogtag master server.
-
-= Requesting RA certificate from CA =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L858[CAInstance.__request_ra_certificate()].
-
-It requests the IPA RA certificate from Dogtag.
-
-Dogtag automatically generates an admin certificate that in a usual deployment would be used in the UI to handle administrative duties.
-IPA does not use this certificate except as a bootstrap to generate the RA.
-
-To do this it bends over backwards a bit by modifying the way typical certificates are retrieved using `certmonger` by forcing it to call `dogtag-submit` directly.
-
-= Importing RA key =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L772[CAInstance.__import_ra_key()].
-
-= Importing RA certificate from PKCS #12 file =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L738[CAInstance.__import_ra_cert()].
-
-This is used when setting up replication.
-
-Cloned RAs will use the same RA agent cert as the master so we need to import from a PKCS#12 file.
-
-= Setting audit signing renewal to 2 years =
-
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L1096.
-
-= Restarting certificate server =
-
-See https://github.com/freeipa/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L162.
-
-= Publishing the CA certificate =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L832[CAInstance.__export_ca_chain()].
-
-It gets the CA chain from Dogtag NSS database and writes it to `/etc/ipa/ca.crt`.
-
-= Adding RA agent as a trusted user =
-
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L786[CAInstance.__create_ca_agent()].
-
-It creates CA agent, assigns a certificate, and adds the user to the appropriate groups for accessing CA services.
-
 = Authorizing RA to modify profiles =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1868[CAInstance.configure_profiles_acl()].
@@ -338,15 +271,66 @@ It runs link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/50
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L805[DogtagInstance.teardown_admin()].
 
+= Starting certificate server instance =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L242[DogtagInstance.start_instance()].
+
+It calls:
+
+----
+$ systemctl start pki-tomcatd@pki-tomcat
+----
+
+= Finalizing replication settings =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1246[CAInstance.finalize_replica_config()].
+
+= Configure certmonger for renewals =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L470[DogtagInstance.configure_certmonger_renewal_helpers()].
+
+It creates a new CA type for `certmonger` that will retrieve updated certificates from the Dogtag master server.
+
+= Requesting RA certificate from CA =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L858[CAInstance.__request_ra_certificate()].
+
+It requests the IPA RA certificate from Dogtag.
+
+Dogtag automatically generates an admin certificate that in a usual deployment would be used in the UI to handle administrative duties.
+IPA does not use this certificate except as a bootstrap to generate the RA.
+
+To do this it bends over backwards a bit by modifying the way typical certificates are retrieved using `certmonger` by forcing it to call `dogtag-submit` directly.
+
+= Importing RA key =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L772[CAInstance.__import_ra_key()].
+
+= Importing RA certificate from PKCS #12 file =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L738[CAInstance.__import_ra_cert()].
+
+This is used when setting up replication.
+
+Cloned RAs will use the same RA agent cert as the master so we need to import from a PKCS#12 file.
+
+= Publishing the CA certificate =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L832[CAInstance.__export_ca_chain()].
+
+It gets the CA chain from Dogtag NSS database and writes it to `/etc/ipa/ca.crt`.
+
+= Adding RA agent as a trusted user =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L786[CAInstance.__create_ca_agent()].
+
+It creates CA agent, assigns a certificate, and adds the user to the appropriate groups for accessing CA services.
+
 = Configure certificate renewals =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L510[DogtagInstance.configure_renewal()].
 
 It configure `certmonger` to renew system certificates.
-
-= Configure RA certificate renewal =
-
-= Configure Server-Cert certificate renewal =
 
 = Configure HTTP to proxy connections =
 
@@ -374,8 +358,6 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 In a case when replica is created on DL0 we need to make sure that query for CA service record of this replica in LDAP will succeed in time of installation.
 This method is needed for sucessfull replica installation on DL0 and should be removed alongside with code for DL0.
-
-= Restarting certificate server =
 
 = Importing IPA certificate profiles =
 
@@ -419,3 +401,17 @@ It saves the Random Serial Number (RSN) version.
 
 This is intended to add flexibility in case RSN bumps another version in dogtag.
 For now we only support v3 or no randomization (0).
+
+= Configuring certmonger renewal for lightweight CAs =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1333[CAInstance.add_lightweight_ca_tracking_requests()].
+
+= Deploying ACME service =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1503[CAInstance.setup_acme()].
+
+It sets up ACME service, if needed.
+
+= Cleaning pkispawn files =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L229[DogtagInstance.clean_pkispawn_files()].
