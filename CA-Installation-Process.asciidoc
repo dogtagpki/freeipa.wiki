@@ -257,7 +257,7 @@ It sets `NSS_ENABLE_PKIX_VERIFY=1` in:
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1868[CAInstance.configure_profiles_acl()].
 
-It allows the Certificate Manager Agents group to modify profiles.
+It allows the `Certificate Manager Agents` group to modify profiles.
 
 It adds the following ACL entries:
 
@@ -270,7 +270,7 @@ certServer.ca.account:login,logout:allow (login,logout) user="anybody":Anybody c
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1883[CAInstance.configure_lightweight_ca_acls()].
 
-It allows Certificate Manager Agents to manage lightweight CAs.
+It allows `Certificate Manager Agents` to manage lightweight CAs.
 
 It adds the following ACL entries:
 
@@ -285,7 +285,14 @@ certServer.ca.authorities:create,modify,delete:allow (create,modify,delete) grou
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1779[CAInstance.ensure_lightweight_cas_container()].
 
-It checks the `ou=authorities,ou=ca,o=ipaca` entry in DS.
+It checks whether the following entry exists in DS:
+
+----
+dn: ou=authorities,ou=ca,o=ipaca
+objectClass: top
+objectClass: organizationalUnit
+ou: authorities
+----
 
 = Ensuring backward compatibility =
 
@@ -296,6 +303,8 @@ It runs link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/50
 = Destroying installation admin user =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L805[DogtagInstance.teardown_admin()].
+
+It removes the bootstrap `admin` user.
 
 = Starting certificate server instance =
 
