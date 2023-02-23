@@ -235,7 +235,7 @@ It copies `/var/lib/pki/pki-tomcat/conf/ca/CS.cfg` into `/var/lib/pki/pki-tomcat
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L670[CAInstance.add_ipa_wait()].
 
-It adds `ipa-pki-wait-running` into `pki-tomcatd` service.
+It adds link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in[ipa-pki-wait-running] into `pki-tomcatd` service.
 
 It creates `/etc/systemd/system/pki-tomcatd@pki-tomcat.service.d/ipa.conf` that contains:
 
