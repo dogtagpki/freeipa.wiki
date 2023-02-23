@@ -521,7 +521,19 @@ This means that they are neither enabled nor updated when the file on disk has b
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L2275[CAInstance.ensure_default_caacl()].
 
-It adds the default CA ACL if missing.
+It adds the default CA ACL if missing:
+
+----
+dn: cn=ca,dc=example,dc=com
+objectClass: top
+objectClass: nsContainer
+cn: ca
+
+dn: cn=caacls,cn=ca,dc=example,dc=com
+objectClass: top
+objectClass: nsContainer
+cn: certprofiles  <-- bug?
+----
 
 = Adding 'ipa' CA entry =
 
@@ -533,8 +545,21 @@ This requires the "host authority" authority entry to have been created,
 which Dogtag will do automatically upon startup,
 if the `ou=authorities,ou=ca,o=ipaca` container exists.
 
-Therefore, the `ensure_lightweight_cas_container` function must be executed,
+Therefore, the `ensure_lightweight_cas_container()` function must be executed,
 and Dogtag restarted, before executing this function.
+
+----
+dn: cn=cas,cn=ca,dc=example,dc=com
+objectClass: top
+objectClass: nsContainer
+cn: cas
+
+dn: cn=ipa,cn=cas,cn=ca,dc=example,dc=com
+objectClass: top
+objectClass: ipaca
+cn: ipa
+description: IPA CA
+----
 
 = Recording random serial number state =
 
