@@ -364,6 +364,10 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 It updates IPA configuration file to ensure that RA plugins are enabled and that CA host points to specified server (or `localhost` if `ca_host=None`).
 
+= Enabling CA instance =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1250[CAInstance.__enable_instance()].
+
 = Restarting certificate server =
 
 = Migrating certificate profiles to LDAP =
