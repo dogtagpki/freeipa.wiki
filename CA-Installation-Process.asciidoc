@@ -288,7 +288,7 @@ This step creates `/etc/pki/pki-tomcat/alias/pwdfile.txt` file so that this file
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L724[CAInstance.__disable_nonce()].
 
-It sets `ca.enableNonces` to `false` in `CS.cfg`.
+It sets `ca.enableNonces` to `false` in `/var/lib/pki/pki-tomcat/conf/ca/CS.cfg`.
 
 = Set up CRL publishing =
 
