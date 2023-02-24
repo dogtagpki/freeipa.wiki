@@ -33,6 +33,17 @@ The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/
             self.clean_pkispawn_files()
 ----
 
+= Configuring KRA instance =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L143[KRAInstance.__spawn_instance()].
+
+It creates and configures a new KRA instance using `pkispawn`.
+It creates a configuration file with IPA-specific parameters and passes it to the base class to call `pkispawn`.
+
+See also:
+
+* link:https://www.dogtagpki.org/wiki/IPA_PKI_10_KRA_Installation[IPA PKI 10 KRA Installation]
+
 = Creating KRA agent =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L235[KRAInstance.__create_kra_agent()].
