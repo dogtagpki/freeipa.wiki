@@ -76,3 +76,15 @@ uniqueMember: uid=ipakra,ou=people,o=kra,o=ipaca
 = Destroying installation admin user =
 
 See link:Removing-Bootstrap-Admin-User[Removing Bootstrap Admin User].
+
+= Enabling ephemeral requests =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L274[KRAInstance.enable_ephemeral()].
+
+It enables ephemeral KRA requests to reduce the number of LDAP write operations.
+
+It modifies the following parameter in `/var/lib/pki/pki-tomcat/conf/kra/CS.cfg`:
+
+----
+kra.ephemeralRequests=true
+----
