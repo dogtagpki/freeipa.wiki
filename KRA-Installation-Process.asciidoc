@@ -88,3 +88,9 @@ It modifies the following parameter in `/var/lib/pki/pki-tomcat/conf/kra/CS.cfg`
 ----
 kra.ephemeralRequests=true
 ----
+
+= Restarting KRA =
+
+----
+$ systemctl restart pki-tomcatd@pki-tomcat
+----
