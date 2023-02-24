@@ -110,6 +110,10 @@ $ systemctl restart pki-tomcatd@pki-tomcat
 
 See link:Configuring-certmonger-for-Renewals[Configuring certmonger for Renewals].
 
-= Configure certificate renewals =
+= Configuring certificate renewals =
 
 See link:Configure-Certificate-Renewals[Configure Certificate Renewals].
+
+= Adding vault container =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L267[KRAInstance.__add_vault_container()].
