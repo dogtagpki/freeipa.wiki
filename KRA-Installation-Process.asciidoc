@@ -127,3 +127,7 @@ It applies the changes defined in link:https://github.com/dogtagpki/freeipa/blob
 = Enabling KRA instance =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L308[KRAInstance.__enable_instance()].
+
+= Cleaning up pkispawn files =
+
+See link:Cleaning-up-pkispawn-Files[Cleaning up pkispawn Files].
