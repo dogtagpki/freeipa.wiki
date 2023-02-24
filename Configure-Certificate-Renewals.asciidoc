@@ -1,0 +1,3 @@
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L510[DogtagInstance.configure_renewal()].
+
+It configures `certmonger` to renew system certificates.
