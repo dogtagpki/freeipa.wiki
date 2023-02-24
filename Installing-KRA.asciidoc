@@ -1,0 +1,9 @@
+= Overview =
+
+This page describes the process to install KRA on an existing IPA server or replica with CA.
+
+= Installation Procedure =
+
+----
+$ ipa-kra-install -p Secret.123
+----
