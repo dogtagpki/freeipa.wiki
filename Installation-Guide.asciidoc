@@ -16,6 +16,7 @@ For older IPA versions see the following pages:
 * link:Installing-IPA-Server-with-CA-and-KRA[Installing IPA Server with CA and KRA]
 * link:Installing-IPA-Client[Installing IPA Client]
 * link:Promoting-IPA-Client-into-IPA-Replica[Promoting IPA Client into IPA Replica]
+* link:Installing-CA[Installing CA]
 * link:Installing-KRA[Installing KRA]
 
 = Other =
