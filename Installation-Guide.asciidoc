@@ -12,19 +12,7 @@ For older IPA versions see the following pages:
 
 = Installing IPA Server =
 
-To install IPA server with CA and KRA:
-
-----
-$ ipa-server-install \
-    -U \
-    --domain example.com \
-    -r EXAMPLE.COM \
-    -p Secret.123 \
-    -a Secret.123 \
-    --setup-kra \
-    --no-host-dns \
-    --no-ntp
-----
+See link:Installing-IPA-Server[Installing IPA Server].
 
 = Installing PKI Admin Certificate =
 
