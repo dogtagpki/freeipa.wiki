@@ -456,9 +456,7 @@ uniqueMember: uid=ipara,ou=People,o=ipaca
 
 = Configure certificate renewals =
 
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L510[DogtagInstance.configure_renewal()].
-
-It configure `certmonger` to renew system certificates.
+See link:Configure-Certificate-Renewals[Configure Certificate Renewals].
 
 = Configure HTTP to proxy connections =
 
