@@ -12,11 +12,12 @@ For older IPA versions see the following pages:
 
 = Installing IPA Server =
 
-See link:Installing-IPA-Server[Installing IPA Server].
+* link:Installing-IPA-Server[Installing IPA Server]
+* link:Installing-IPA-Server-with-CA-and-KRA[Installing IPA Server with CA and KRA]
 
-= Installing PKI Admin Certificate =
+= Other =
 
-See link:Installing-PKI-Admin-Certificate[Installing PKI Admin Certificate].
+* link:Installing-PKI-Admin-Certificate[Installing PKI Admin Certificate]
 
 = See Also =
 
