@@ -123,3 +123,7 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L271[KRAInstance.__apply_updates()].
 
 It applies the changes defined in link:https://github.com/dogtagpki/freeipa/blob/master/install/updates/40-vault.update[40-vault.update].
+
+= Enabling KRA instance =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L308[KRAInstance.__enable_instance()].
