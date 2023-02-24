@@ -1,6 +1,8 @@
-= Installation Procedure =
+= Overview =
 
-To install IPA server with CA and KRA:
+This page describes the process to install a new IPA server with CA and KRA.
+
+= Installation Procedure =
 
 ----
 $ ipa-server-install \
