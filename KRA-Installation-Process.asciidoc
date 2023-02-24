@@ -109,3 +109,7 @@ $ systemctl restart pki-tomcatd@pki-tomcat
 = Configuring certmonger for renewals =
 
 See link:Configuring-certmonger-for-Renewals[Configuring certmonger for Renewals].
+
+= Configure certificate renewals =
+
+See link:Configure-Certificate-Renewals[Configure Certificate Renewals].
