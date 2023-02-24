@@ -1,6 +1,6 @@
 = Installation Procedure =
 
-To install IPA server with CA and KRA:
+To install IPA server with CA only:
 
 ----
 $ ipa-server-install \
@@ -9,7 +9,6 @@ $ ipa-server-install \
     -r EXAMPLE.COM \
     -p Secret.123 \
     -a Secret.123 \
-    --setup-kra \
     --no-host-dns \
     --no-ntp
 ----
