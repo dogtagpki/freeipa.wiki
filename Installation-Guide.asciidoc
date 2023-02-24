@@ -12,7 +12,7 @@ For older IPA versions see the following pages:
 
 = Installing IPA Server =
 
-* link:Installing-IPA-Server[Installing IPA Server]
+* link:Installing-IPA-Server-with-CA[Installing IPA Server with CA]
 * link:Installing-IPA-Server-with-CA-and-KRA[Installing IPA Server with CA and KRA]
 
 = Other =
