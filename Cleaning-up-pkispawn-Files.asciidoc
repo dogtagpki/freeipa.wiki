@@ -1,0 +1,6 @@
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L229[DogtagInstance.clean_pkispawn_files()].
+
+It removes the following folders:
+
+* `/var/lib/ipa/tmp-<random>`
+* `/root/.dogtag/pki-tomcat/<subsystem>`
