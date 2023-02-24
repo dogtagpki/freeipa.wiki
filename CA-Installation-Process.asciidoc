@@ -145,23 +145,7 @@ This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ip
 
 = Creating ACIs for admin =
 
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L608[DogtagInstance.add_ipaca_aci()].
-
-It adds ACI to allow ipaca users to read their own group information.
-
-Dogtag users aren't allowed to enumerate their own groups.
-The `setup_admin()` method needs the permission to wait, until all group information has been replicated.
-
-----
-dn: ou=groups,o=ipaca
-changetype: modify
-add: aci
-aci: (targetfilter="(objectClass=groupOfUniqueNames)")
- (targetattr="cn || description || objectclass || uniquemember")
- (version 3.0; acl "Allow users from o=ipaca to read groups";
-  allow (read, search, compare)
-  userdn="ldap:///uid=*,ou=people,o=ipaca";)
-----
+See link:Creating-ACIs-for-Admin[Creating ACIs for Admin].
 
 = Creating installation admin user =
 
