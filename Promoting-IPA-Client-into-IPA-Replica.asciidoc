@@ -1,0 +1,9 @@
+= Overview =
+
+This page describes the process to promote an existing IPA client into an IPA replica.
+
+= Installation Procedure =
+
+----
+$ ipa-replica-install --no-host-dns
+----
