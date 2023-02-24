@@ -33,6 +33,10 @@ The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/
             self.clean_pkispawn_files()
 ----
 
+= Creating ACIs for admin =
+
+See link:Creating-ACIs-for-Admin[Creating ACIs for Admin].
+
 = Configuring KRA instance =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L143[KRAInstance.__spawn_instance()].
