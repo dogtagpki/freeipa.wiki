@@ -1,6 +1,6 @@
 = Installation Procedure =
 
-To install IPA server with CA only:
+To install IPA server with CA:
 
 ----
 $ ipa-server-install \
