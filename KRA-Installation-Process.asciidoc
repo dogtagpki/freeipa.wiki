@@ -37,6 +37,10 @@ The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/
 
 See link:Creating-ACIs-for-Admin[Creating ACIs for Admin].
 
+= Creating installation admin user =
+
+See link:Creating-Installation-Admin-User[Creating Installation Admin User].
+
 = Configuring KRA instance =
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L143[KRAInstance.__spawn_instance()].
