@@ -72,3 +72,7 @@ changetype: modify
 add: uniqueMember
 uniqueMember: uid=ipakra,ou=people,o=kra,o=ipaca
 ----
+
+= Destroying installation admin user =
+
+See link:Removing-Bootstrap-Admin-User[Removing Bootstrap Admin User].
