@@ -1,0 +1,16 @@
+= Overview =
+
+This page describes the process to install IPA client.
+
+= Installation Procedure =
+
+----
+$ ipa-client-install \
+    -U \
+    --server=primary.example.com \
+    --domain=example.com \
+    --realm=EXAMPLE.COM \
+    -p admin \
+    -w Secret.123 \
+    --no-ntp
+----
