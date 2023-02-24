@@ -370,11 +370,9 @@ $ systemctl start pki-tomcatd@pki-tomcat
 
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1246[CAInstance.finalize_replica_config()].
 
-= Configure certmonger for renewals =
+= Configuring certmonger for renewals =
 
-This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L470[DogtagInstance.configure_certmonger_renewal_helpers()].
-
-It creates a new CA type for `certmonger` that will retrieve updated certificates from the Dogtag master server.
+See link:Configuring-certmonger-for-Renewals[Configuring certmonger for Renewals].
 
 = Requesting RA certificate from CA =
 
