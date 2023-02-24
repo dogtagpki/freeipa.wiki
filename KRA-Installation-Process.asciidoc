@@ -32,3 +32,43 @@ The process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/
         finally:
             self.clean_pkispawn_files()
 ----
+
+= Creating KRA agent =
+
+This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/krainstance.py#L235[KRAInstance.__create_kra_agent()].
+
+It creates KRA agent:
+
+----
+dn: uid=ipakra,ou=people,o=kra,o=ipaca
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: cmsuser
+uid: ipakra
+sn: IPA KRA User
+cn: IPA KRA User
+usertype: undefined
+----
+
+assigns the RA agent certificate:
+
+----
+dn: uid=ipakra,ou=people,o=kra,o=ipaca
+changetype: modify
+add: userCertificate
+userCertificate: <cert data>
+-
+add: description
+description: 2;<serial number>;<issuer DN>;<subject DN>
+----
+
+and adds the user to the appropriate groups for accessing KRA services:
+
+----
+dn: cn=Data Recovery Manager Agents,ou=groups,o=kra,o=ipaca
+changetype: modify
+add: uniqueMember
+uniqueMember: uid=ipakra,ou=people,o=kra,o=ipaca
+----
