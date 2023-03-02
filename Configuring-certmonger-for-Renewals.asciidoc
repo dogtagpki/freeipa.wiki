@@ -1,3 +1,14 @@
 This step is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L470[DogtagInstance.configure_certmonger_renewal_helpers()].
 
-It creates a new CA type for `certmonger` that will retrieve updated certificates from the Dogtag master server.
+It creates new CA types for `certmonger` that will retrieve updated certificates from the Dogtag master server:
+
+* `dogtag-ipa-ca-renew-agent`
+** Command: `dogtag-ipa-ca-renew-agent-submit`
+* `dogtag-ipa-ca-renew-agent-reuse`
+** Command: `dogtag-ipa-ca-renew-agent-submit --reuse-existing`
+* `dogtag-ipa-ca-renew-agent-selfsigned`
+** Command: `dogtag-ipa-ca-renew-agent-submit --reuse-existing`
+
+= See Also =
+
+* link:https://pagure.io/certmonger/blob/master/f/src/tdbush.c#_317[org.fedorahosted.certmonger.add_known_ca()]
