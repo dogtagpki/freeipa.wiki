@@ -7,7 +7,7 @@ It creates new CA types for `certmonger` that will retrieve updated certificates
 * `dogtag-ipa-ca-renew-agent-reuse`
 ** Command: `dogtag-ipa-ca-renew-agent-submit --reuse-existing`
 * `dogtag-ipa-ca-renew-agent-selfsigned`
-** Command: `dogtag-ipa-ca-renew-agent-submit --reuse-existing`
+** Command: `dogtag-ipa-ca-renew-agent-submit --force-self-signed`
 
 = See Also =
 
