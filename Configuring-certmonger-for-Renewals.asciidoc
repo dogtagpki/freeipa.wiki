@@ -9,6 +9,13 @@ It creates new CA types for `certmonger` that will retrieve updated certificates
 * `dogtag-ipa-ca-renew-agent-selfsigned`
 ** Command: `dogtag-ipa-ca-renew-agent-submit --force-self-signed`
 
+The link:https://github.com/dogtagpki/freeipa/blob/master/install/certmonger/dogtag-ipa-ca-renew-agent-submit.in[dogtag-ipa-ca-renew-agent-submit] defines the following handlers:
+
+* link:https://github.com/dogtagpki/freeipa/blob/master/install/certmonger/dogtag-ipa-ca-renew-agent-submit.in#L195[request_cert()]
+* link:https://github.com/dogtagpki/freeipa/blob/master/install/certmonger/dogtag-ipa-ca-renew-agent-submit.in#L288[request_and_store_cert()]
+* link:https://github.com/dogtagpki/freeipa/blob/master/install/certmonger/dogtag-ipa-ca-renew-agent-submit.in#L370[retrieve_cert_continuous()]
+* link:https://github.com/dogtagpki/freeipa/blob/master/install/certmonger/dogtag-ipa-ca-renew-agent-submit.in#L405[renew_ca_cert()]
+
 = See Also =
 
 * link:https://pagure.io/certmonger/blob/master/f/src/tdbush.c#_317[org.fedorahosted.certmonger.add_known_ca()]
