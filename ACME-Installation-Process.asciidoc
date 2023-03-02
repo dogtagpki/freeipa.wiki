@@ -2,6 +2,9 @@
 
 This page describes the ACME installation process in IPA 4.9.
 
+This process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1503[CAInstance.setup_acme()].
+It sets up link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/Installing_PKI_ACME_Responder.md[ACME responder], if needed.
+
 = Installation Process =
 
 * Deploying ACME schema
@@ -10,5 +13,9 @@ This page describes the ACME installation process in IPA 4.9.
 * Creating ACME agent user
 * Adding IPA RA user into ACME agent group
 * Creating ACME LDAP containers
-* Creating ACME web application
-* Deploying ACME web application
+* Creating ACME responder
+* Deploying ACME responder
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/Installing_PKI_ACME_Responder.md[Installing PKI ACME Responder]
