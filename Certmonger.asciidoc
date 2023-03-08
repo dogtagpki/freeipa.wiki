@@ -2,5 +2,10 @@
 
 * link:https://pagure.io/certmonger[certmonger]
 * link:https://pagure.io/certmonger/blob/master/f/doc/helpers.txt[certmonger - helpers.txt]
+* link:https://pagure.io/certmonger/blob/master/f/doc/dogtag-notes.txt[certmonger - dogtag-notes.txt]
+* link:https://pagure.io/certmonger/blob/master/f/doc/dogtag-notes-2.txt[certmonger - dogtag-notes-2.txt]
+* link:https://pagure.io/certmonger/blob/master/f/src/dogtag.c[certmonger - dogtag.c]
+* link:https://pagure.io/certmonger/blob/master/f/src/dogtag-ipa.h[certmonger - dogtag-ipa.h]
+* link:https://pagure.io/certmonger/blob/master/f/src/dogtag-ipa.c[certmonger - dogtag-ipa.c]
 * link:https://www.freeipa.org/page/Certmonger[Certmonger]
 * link:https://access.redhat.com/articles/3597691[How certmonger Communicates with Dogtag CA During Certificate Operations (IPA v4)]
