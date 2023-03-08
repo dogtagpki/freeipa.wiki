@@ -32,6 +32,16 @@ CA 'dogtag-ipa-ca-renew-agent-selfsigned':
 	helper-location: /usr/libexec/certmonger/dogtag-ipa-ca-renew-agent-submit --force-self-signed
 ----
 
+= Listing IPA CAs =
+
+----
+$ ipa-getcert list-cas
+CA 'IPA':
+	is-default: no
+	ca-type: EXTERNAL
+	helper-location: /usr/libexec/certmonger/ipa-server-guard /usr/libexec/certmonger/ipa-submit
+----
+
 = Listing Certificates =
 
 ----
@@ -137,6 +147,70 @@ Request ID '20230308160516':
 	post-save command: /usr/libexec/ipa/certmonger/renew_ca_cert "Server-Cert cert-pki-ca"
 	track: yes
 	auto-renew: yes
+Request ID '20230308160519':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/dirsrv/slapd-EXAMPLE-COM',nickname='Server-Cert',token='NSS Certificate DB',pinfile='/etc/dirsrv/slapd-EXAMPLE-COM/pwdfile.txt'
+	certificate: type=NSSDB,location='/etc/dirsrv/slapd-EXAMPLE-COM',nickname='Server-Cert',token='NSS Certificate DB'
+	CA: IPA
+	issuer: CN=Certificate Authority,O=EXAMPLE.COM
+	subject: CN=ipa.example.com,O=EXAMPLE.COM
+	issued: 2023-03-08 11:05:20 EST
+	expires: 2025-03-08 11:05:20 EST
+	dns: ipa.example.com
+	principal name: ldap/ipa.example.com@EXAMPLE.COM
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-kp-clientAuth
+	profile: caIPAserviceCert
+	pre-save command: 
+	post-save command: /usr/libexec/ipa/certmonger/restart_dirsrv EXAMPLE-COM
+	track: yes
+	auto-renew: yes
+Request ID '20230308160552':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=FILE,location='/var/lib/ipa/private/httpd.key',pinfile='/var/lib/ipa/passwds/ipa.example.com-443-RSA'
+	certificate: type=FILE,location='/var/lib/ipa/certs/httpd.crt'
+	CA: IPA
+	issuer: CN=Certificate Authority,O=EXAMPLE.COM
+	subject: CN=ipa.example.com,O=EXAMPLE.COM
+	issued: 2023-03-08 11:05:52 EST
+	expires: 2025-03-08 11:05:52 EST
+	dns: ipa.example.com,ipa-ca.example.com
+	principal name: HTTP/ipa.example.com@EXAMPLE.COM
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-kp-clientAuth
+	profile: caIPAserviceCert
+	pre-save command: 
+	post-save command: /usr/libexec/ipa/certmonger/restart_httpd
+	track: yes
+	auto-renew: yes
+Request ID '20230308160558':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=FILE,location='/var/kerberos/krb5kdc/kdc.key'
+	certificate: type=FILE,location='/var/kerberos/krb5kdc/kdc.crt'
+	CA: IPA
+	issuer: CN=Certificate Authority,O=EXAMPLE.COM
+	subject: CN=ipa.example.com,O=EXAMPLE.COM
+	issued: 2023-03-08 11:05:58 EST
+	expires: 2025-03-08 11:05:58 EST
+	dns: ipa.example.com
+	principal name: krbtgt/EXAMPLE.COM@EXAMPLE.COM
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-pkinit-KPKdc
+	profile: KDCs_PKINIT_Certs
+	pre-save command: 
+	post-save command: /usr/libexec/ipa/certmonger/renew_kdc_cert
+	track: yes
+	auto-renew: yes
+----
+
+= Listing IPA Certificates =
+
+----
+# ipa-getcert list
+Number of certificates and requests being tracked: 9.
 Request ID '20230308160519':
 	status: MONITORING
 	stuck: no
