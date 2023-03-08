@@ -1,3 +1,23 @@
+= Helpers =
+
+== dogtag-ipa-ca-renew-agent on master ==
+
+* used for renewing CA system certs (signing, OCSP, subsystem, audit)
+* calls `http://<hostname>:8080/ca/ee/ca`
+* authenticated using IPA RA agent cert (`ipaCert`)
+* stores renewed cert under `ca=ca_renewal,cn=ipa,cn=etc,<base DN>`
+
+== dogtag-ipa-ca-renew-agent on replica ==
+
+* gets renewed cert from `ca=ca_renewal,cn=ipa,cn=etc,<base DN>`
+
+== ipa ==
+
+* used for renewing SSL cert
+* calls `https://<hostname>/ipa/xml`
+* authenticated using host keytab (`/etc/krb5.keytab`)
+* IPA forwards the request to PKI
+
 = See Also =
 
 * link:https://pagure.io/certmonger[certmonger]
@@ -7,5 +27,7 @@
 * link:https://pagure.io/certmonger/blob/master/f/src/dogtag.c[certmonger - dogtag.c]
 * link:https://pagure.io/certmonger/blob/master/f/src/dogtag-ipa.h[certmonger - dogtag-ipa.h]
 * link:https://pagure.io/certmonger/blob/master/f/src/dogtag-ipa.c[certmonger - dogtag-ipa.c]
+* link:https://pagure.io/certmonger/blob/master/f/src/certmonger-dogtag-submit.8.in[dogtag-submit.8]
+* link:https://pagure.io/certmonger/blob/master/f/src/certmonger-dogtag-ipa-renew-agent-submit.8.in[dogtag-ipa-renew-agent-submit.8]
 * link:https://www.freeipa.org/page/Certmonger[Certmonger]
 * link:https://access.redhat.com/articles/3597691[How certmonger Communicates with Dogtag CA During Certificate Operations (IPA v4)]
