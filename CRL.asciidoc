@@ -1,0 +1,22 @@
+= Displaying CRL Generation Status =
+
+----
+$ ipa-crlgen-manage status
+----
+
+= Enabling CRL Generation =
+
+----
+$ ipa-crlgen-manage enable
+----
+
+= Disabling CRL Generation =
+
+----
+$ ipa-crlgen-manage disable
+----
+
+= See Also =
+
+* link:https://github.com/freeipa/freeipa/blob/master/install/tools/ipa-crlgen-manage.in[ipa-crlgen-manage]
+* link:https://www.freeipa.org/page/V4/Promotion_to_CRL_generation_master[Promotion to CRL generation master]
