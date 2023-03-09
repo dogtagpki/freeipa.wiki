@@ -1,0 +1,25 @@
+= Built-in Profiles =
+
+* link:https://github.com/freeipa/freeipa/blob/master/install/share/profiles/caIPAserviceCert.cfg[caIPAserviceCert.cfg]
+* link:https://github.com/freeipa/freeipa/blob/master/install/share/profiles/caIPAserviceCert.UPGRADE.cfg[caIPAserviceCert.UPGRADE.cfg]
+* link:https://github.com/freeipa/freeipa/blob/master/install/share/profiles/acmeIPAServerCert.cfg[acmeIPAServerCert.cfg]
+* link:https://github.com/freeipa/freeipa/blob/master/install/share/profiles/KDCs_PKINIT_Certs.cfg[KDCs_PKINIT_Certs.cfg]
+* link:https://github.com/freeipa/freeipa/blob/master/install/share/profiles/IECUserRoles.cfg[IECUserRoles.cfg]
+
+= Creating Profile =
+
+----
+$ ipa certprofile-import --desc <description> --store 1 --file <filename> <name>
+----
+
+= Exporting Profile =
+
+----
+$ ipa certprofile-show --out <filename> <name>
+----
+
+= Updating Profile =
+
+----
+$ ipa certprofile-mod --file <filename> <name>
+----
