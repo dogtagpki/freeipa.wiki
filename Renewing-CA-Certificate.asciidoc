@@ -1,0 +1,7 @@
+----
+$ ipa-cacert-manage renew
+----
+
+= See Also =
+
+* link:https://www.freeipa.org/page/Howto/CA_Certificate_Renewal[CA Certificate Renewal]
