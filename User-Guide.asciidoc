@@ -4,3 +4,4 @@
 * link:CRL-Publishing[CRL Publishing]
 * link:Password-Vault[Password Vault]
 * link:ACME-Responder[ACME Responder]
+* link:Renewing-CA-Certificate[Renewing CA Certificate]
