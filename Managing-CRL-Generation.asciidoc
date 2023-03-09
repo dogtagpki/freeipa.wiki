@@ -1,0 +1,18 @@
+= Displaying CRL Generation Status =
+
+----
+$ ipa-crlgen-manage status
+----
+
+= Enabling CRL Generation =
+
+----
+$ ipa-crlgen-manage enable
+----
+
+= Disabling CRL Generation =
+
+----
+$ ipa-crlgen-manage disable
+----
+
