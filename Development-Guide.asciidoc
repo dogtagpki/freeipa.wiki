@@ -1,5 +1,6 @@
 * link:Plugins[Plugins]
 * link:DS[DS]
+* link:Certificate-Profiles[Certificate Profiles]
 * link:Certificate-Renewal[Certificate Renewal]
 * link:Password-Vault-Development[Password Vault Development]
 * link:ACME-Responder-Development[ACME Responder Development]
@@ -11,3 +12,4 @@
 * link:KRA-Installation-Process[KRA Installation Process]
 * link:ACME-Installation-Process[ACME Installation Process]
 * link:Certmonger[Certmonger]
+
