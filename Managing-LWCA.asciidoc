@@ -1,0 +1,27 @@
+= Listing CAs =
+
+----
+$ ipa ca-find
+----
+
+= Adding CA =
+
+----
+$ ipa ca-add <name> --subject=<subject DN>
+----
+
+= Disabling CA =
+
+----
+$ ipa ca-disable <name>
+----
+
+= Deleting CA =
+
+----
+$ ipa ca-del <name>
+----
+
+= See Also =
+
+* link:https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/managing_certificates_in_idm/index#creating-a-lightweight-sub-ca_restricting-an-application-to-trust-a-subset-of-certs[Managing lightweight sub-CAs]
