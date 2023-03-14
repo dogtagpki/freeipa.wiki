@@ -1,3 +1,18 @@
+= Renewal Procedure =
+
+To renew the certs on the main server:
+
+----
+$ ipa-cert-fix
+----
+
+To renew the certs on the clone:
+
+----
+$ ipactl restart --force
+$ ipa-cert-fix
+----
+
 = See Also =
 
 * link:https://frasertweedale.github.io/blog-redhat/posts/2019-05-24-ipa-cert-fix.html[Fixing expired system certificates]
