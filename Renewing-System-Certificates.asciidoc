@@ -1,0 +1,4 @@
+= See Also =
+
+* link:https://frasertweedale.github.io/blog-redhat/posts/2019-05-24-ipa-cert-fix.html[Fixing expired system certificates]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/admin/Offline_System_Certificate_Renewal.md[Offline System Certificate Renewal]
