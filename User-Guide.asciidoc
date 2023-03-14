@@ -8,3 +8,7 @@
 * link:Managing-CRL-Generation[Managing CRL Generation]
 * link:Managing-Replication-Agreements[Managing Replication Agreements]
 * link:Managing-LWCA[Managing LWCA]
+
+= See Also =
+
+* link:https://frasertweedale.github.io/blog-redhat/posts/2019-05-24-ipa-cert-fix.html[Fixing expired system certificates]
