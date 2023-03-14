@@ -5,10 +5,7 @@
 * link:Password-Vault[Password Vault]
 * link:ACME-Responder[ACME Responder]
 * link:Renewing-CA-Certificate[Renewing CA Certificate]
+* link:Renewing-System-Certificates[Renewing System Certificates]
 * link:Managing-CRL-Generation[Managing CRL Generation]
 * link:Managing-Replication-Agreements[Managing Replication Agreements]
 * link:Managing-LWCA[Managing LWCA]
-
-= See Also =
-
-* link:https://frasertweedale.github.io/blog-redhat/posts/2019-05-24-ipa-cert-fix.html[Fixing expired system certificates]
