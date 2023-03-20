@@ -33,14 +33,14 @@ Transfer the `pki-tomcat.tar.gz` to `pki.example.com`, then unpack the file:
 $ tar xzvf pki-tomcat.tar.gz -C /
 ----
 
-= Removing HTTP Proxy Ports =
+= Configuring HTTP Proxy Ports =
 
 ----
 $ pki-server ca-config-unset proxy.securePort
 $ pki-server ca-config-unset proxy.unsecurePort
 ----
 
-= Using Plain LDAP Port for Internal Database =
+= Configuring Plain LDAP Port for Internal Database =
 
 ----
 $ pki-server ca-config-set internaldb.ldapconn.host ipa.example.com
@@ -48,7 +48,7 @@ $ pki-server ca-config-set internaldb.ldapconn.port 389
 $ pki-server ca-config-set internaldb.ldapconn.secureConn false
 ----
 
-= Using Basic Authentication for Internal Database =
+= Configuring Basic Authentication for Internal Database =
 
 To configure basic authentication:
 
@@ -64,3 +64,93 @@ To store the password:
 ----
 $ pki-server password-add internaldb --password Secret.123
 ----
+
+= Configuring RSNv3 for Request ID Generator =
+
+----
+$ pki-server ca-config-unset dbs.beginRequestNumber
+$ pki-server ca-config-unset dbs.endRequestNumber
+$ pki-server ca-config-unset dbs.requestIncrement
+$ pki-server ca-config-unset dbs.requestLowWaterMark
+$ pki-server ca-config-unset dbs.requestCloneTransferNumber
+$ pki-server ca-config-unset dbs.requestRangeDN
+$ pki-server ca-config-set dbs.request.id.generator random
+$ pki-server ca-config-set dbs.request.id.length 128
+----
+
+= Configuring RSNv3 for Certificate ID Generator =
+
+----
+$ pki-server ca-config-unset dbs.beginSerialNumber
+$ pki-server ca-config-unset dbs.endSerialNumber
+$ pki-server ca-config-unset dbs.serialIncrement
+$ pki-server ca-config-unset dbs.serialLowWaterMark
+$ pki-server ca-config-unset dbs.serialCloneTransferNumber
+$ pki-server ca-config-unset dbs.serialRangeDN
+$ pki-server ca-config-unset dbs.enableRandomSerialNumbers
+$ pki-server ca-config-unset dbs.randomSerialNumberCounter
+$ pki-server ca-config-set dbs.cert.id.generator random
+$ pki-server ca-config-set dbs.cert.id.length 128
+----
+
+= Generating New SSL Server Certificate =
+
+To remove the old SSL server certificate:
+
+----
+$ certutil -D \
+    -d /etc/pki/pki-tomcat/alias \
+    -f /etc/pki/pki-tomcat/alias/pwdfile.txt \
+    -n "Server-Cert cert-pki-ca"
+----
+
+To generate a new SSL server certificate:
+
+----
+$ pki \
+    -d /etc/pki/pki-tomcat/alias \
+    -f /etc/pki/pki-tomcat/password.conf \
+    nss-cert-request \
+    --subject "CN=pki.example.com,OU=pki-tomcat,O=EXAMPLE" \
+    --ext /usr/share/pki/server/certs/sslserver.conf \
+    --csr sslserver.csr
+$ pki \
+    -d /etc/pki/pki-tomcat/alias \
+    -f /etc/pki/pki-tomcat/password.conf \
+    nss-cert-issue \
+    --issuer "caSigningCert cert-pki-ca" \
+    --csr sslserver.csr \
+    --ext /usr/share/pki/server/certs/sslserver.conf \
+    --cert sslserver.crt
+$ pki \
+    -d /etc/pki/pki-tomcat/alias \
+    -f /etc/pki/pki-tomcat/password.conf \
+    nss-cert-import \
+    --cert sslserver.crt \
+    "Server-Cert cert-pki-ca"
+----
+
+= Updating SSL Server Certificate in CS.cfg =
+
+To update the certificate request:
+
+----
+$ openssl req \
+    -outform der \
+    -in sslserver.csr \
+    -out sslserver.csr.der
+$ CSR=$(cat sslserver.csr.der | base64 -w 0)
+$ pki-server ca-config-set ca.signing.certreq "$CSR"
+----
+
+To update the certificate:
+
+----
+$ openssl x509 \
+    -outform der \
+    -in sslserver.crt \
+    -out sslserver.crt.der
+$ CERT=$(cat sslserver.crt.der | base64 -w 0)
+$ pki-server ca-config-set ca.sslserver.cert "$CERT"
+----
+
