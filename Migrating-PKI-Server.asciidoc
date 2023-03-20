@@ -181,13 +181,6 @@ $ pki-server ca-cert-import \
     --request <request ID>
 ----
 
-= Starting PKI Server =
-
-----
-$ systemctl daemon-reload
-$ pki-server start --wait
-----
-
 = Updating Security Domain Subsystem =
 
 To remove the old subsystem:
@@ -237,4 +230,19 @@ To assign the subsystem certificate to the user:
 $ cat subsystem.crt | pki-server \
     ca-user-cert-add \
     CA-pki.example.com-8443
+----
+
+= Starting PKI Server =
+
+----
+$ systemctl daemon-reload
+$ pki-server start --wait
+----
+
+= Updating IPA HTTP Proxy =
+
+----
+$ sed \
+    -i 's/localhost/pki\.example\.com/g' \
+    /etc/httpd/conf.d/ipa-pki-proxy.conf
 ----
