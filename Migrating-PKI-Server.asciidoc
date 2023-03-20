@@ -95,6 +95,12 @@ $ pki-server ca-config-set dbs.cert.id.generator random
 $ pki-server ca-config-set dbs.cert.id.length 128
 ----
 
+= Configuring Security Domain =
+
+----
+$ pki-server ca-config-set securitydomain.host pki.example.com
+----
+
 = Generating New SSL Server Certificate =
 
 To remove the old SSL server certificate:
