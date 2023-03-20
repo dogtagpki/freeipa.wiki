@@ -43,6 +43,24 @@ $ pki-server ca-config-unset proxy.unsecurePort
 = Using Plain LDAP Port for Internal Database =
 
 ----
+$ pki-server ca-config-set internaldb.ldapconn.host ipa.example.com
 $ pki-server ca-config-set internaldb.ldapconn.port 389
 $ pki-server ca-config-set internaldb.ldapconn.secureConn false
+----
+
+= Using Basic Authentication for Internal Database =
+
+To configure basic authentication:
+
+----
+$ pki-server ca-config-unset internaldb.ldapauth.clientCertNickname
+$ pki-server ca-config-set internaldb.ldapauth.authtype BasicAuth
+$ pki-server ca-config-set internaldb.ldapauth.bindDN "cn=Directory Manager"
+$ pki-server ca-config-set internaldb.ldapauth.bindPWPrompt internaldb
+----
+
+To store the password:
+
+----
+$ pki-server password-add internaldb --password Secret.123
 ----
