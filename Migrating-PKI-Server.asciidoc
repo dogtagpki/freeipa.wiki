@@ -32,3 +32,17 @@ Transfer the `pki-tomcat.tar.gz` to `pki.example.com`, then unpack the file:
 ----
 $ tar xzvf pki-tomcat.tar.gz -C /
 ----
+
+= Removing HTTP Proxy Ports =
+
+----
+$ pki-server ca-config-unset proxy.securePort
+$ pki-server ca-config-unset proxy.unsecurePort
+----
+
+= Using Plain LDAP Port for Internal Database =
+
+----
+$ pki-server ca-config-set internaldb.ldapconn.port 389
+$ pki-server ca-config-set internaldb.ldapconn.secureConn false
+----
