@@ -174,3 +174,61 @@ $ pki-server ca-cert-import \
     --profile serverCert.profile \
     --request <request ID>
 ----
+
+= Starting PKI Server =
+
+----
+$ systemctl daemon-reload
+$ pki-server start --wait
+----
+
+= Updating Security Domain Subsystem =
+
+To remove the old subsystem:
+
+----
+$ pki-server \
+    sd-host-del \
+    "CA ipa.example.com 443"
+----
+
+To add the new subsystem:
+
+----
+$ pki-server \
+    sd-host-add \
+    --subsystem CA \
+    --hostname pki.example.com \
+    --secure-port 8443 \
+    --domain-manager \
+    "CA pki.example.com 8443"
+----
+
+= Updating Security Domain Subsystem User =
+
+To remove the old user:
+
+----
+$ pki pki-server \
+    ca-user-del \
+    CA-ipa.example.com-8443
+----
+
+To add the new user:
+
+----
+$ pki-server \
+    ca-user-add \
+    --full-name "CA-pki.example.com-8443" \
+    --type agentType \
+    --state 1 \
+    CA-pki.example.com-8443
+----
+
+To assign the subsystem certificate to the user:
+
+----
+$ cat subsystem.crt | pki-server \
+    ca-user-cert-add \
+    CA-pki.example.com-8443
+----
