@@ -1,5 +1,7 @@
 = Overview =
 
+WARNING: This page is still under construction.
+
 This page describes the process to migrate the PKI server in an IPA server to another machine.
 
 This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com` which has been configured as an IPA client.
@@ -154,3 +156,21 @@ $ CERT=$(cat sslserver.crt.der | base64 -w 0)
 $ pki-server ca-config-set ca.sslserver.cert "$CERT"
 ----
 
+= Importing SSL Server Certificate into CA Database =
+
+To import the certificate request:
+
+----
+$ pki-server ca-cert-request-import \
+    --csr sslserver.csr \
+    --profile serverCert.profile
+----
+
+To import the certificate:
+
+----
+$ pki-server ca-cert-import \
+    --cert sslserver.crt \
+    --profile serverCert.profile \
+    --request <request ID>
+----
