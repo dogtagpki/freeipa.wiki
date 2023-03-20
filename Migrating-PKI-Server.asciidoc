@@ -1,0 +1,34 @@
+= Overview =
+
+This page describes the process to migrate the PKI server in an IPA server to another machine.
+
+This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com` which has been configured as an IPA client.
+
+= Stopping PKI Server =
+
+----
+$ pki-server stop --wait
+----
+
+= Backing Up PKI Server =
+
+Back up PKI server with the following command:
+
+----
+$ tar czvf pki-tomcat.tar.gz \
+    -C / \
+    etc/pki/pki-tomcat \
+    etc/sysconfig/pki-tomcat \
+    etc/sysconfig/pki/tomcat/pki-tomcat \
+    etc/systemd/system/pki-tomcatd.target.wants/pki-tomcatd@pki-tomcat.service \
+    var/lib/pki/pki-tomcat \
+    var/log/pki/pki-tomcat
+----
+
+= Restoring PKI Server =
+
+Transfer the `pki-tomcat.tar.gz` to `pki.example.com`, then unpack the file:
+
+----
+$ tar xzvf pki-tomcat.tar.gz -C /
+----
