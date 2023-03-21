@@ -302,7 +302,8 @@ This change can also be done with this command:
 
 ----
 $ sed \
-    -i "s/self\.ca_host, 443,/'pki.example.com', 8443,/g" \
+    -i \
+    "s/self\.ca_host, 443,/'pki.example.com', 8443,/" \
     /usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py
 ----
 
@@ -324,9 +325,10 @@ $ ipa cert-find
 
 = To Do =
 
-* Add missing CLIs
-* Do not hardcode hostname and port
+* Add missing PKI CLIs
+* Do not hardcode PKI hostname and port
 * Replace AJP with HTTPS
+* Remove old PKI server
 * Supports other IPA operations (e.g. enrollment, renewal, archival)
 * Support KRA migration
 * Support ACME migration
