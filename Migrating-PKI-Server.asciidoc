@@ -329,5 +329,7 @@ $ ipa cert-find
 * Replace AJP with HTTPS
 * Supports other IPA operations (e.g. enrollment, renewal, archival)
 * Support KRA migration
+* Support ACME migration
+* Support LWCA migration
 * Support DS migration
 * Support IPA installation/uninstallation with separate PKI server
