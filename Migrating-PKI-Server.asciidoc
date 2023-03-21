@@ -209,15 +209,15 @@ $ pki-server \
 
 = Updating Security Domain Subsystem User =
 
-To remove the old user:
+To remove the old subsystem user:
 
 ----
-$ pki pki-server \
+$ pki-server \
     ca-user-del \
     CA-ipa.example.com-8443
 ----
 
-To add the new user:
+To add a new subsystem user:
 
 ----
 $ pki-server \
@@ -228,7 +228,7 @@ $ pki-server \
     CA-pki.example.com-8443
 ----
 
-To assign the subsystem certificate to the user:
+To assign the subsystem certificate to the new subsystem user:
 
 ----
 $ cat subsystem.crt | pki-server \
@@ -249,4 +249,5 @@ $ pki-server start --wait
 $ sed \
     -i 's/localhost/pki\.example\.com/g' \
     /etc/httpd/conf.d/ipa-pki-proxy.conf
+$ systemctl restart httpd
 ----
