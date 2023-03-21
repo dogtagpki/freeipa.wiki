@@ -4,7 +4,7 @@ WARNING: This page is still under construction.
 
 This page describes the process to migrate the PKI server in an IPA server to another machine.
 
-This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com` which has been configured as an IPA client.
+This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com`.
 
 = Stopping PKI Server =
 
@@ -33,7 +33,7 @@ See also link:https://github.com/dogtagpki/pki/wiki/Backing-Up-PKI-Server[Backin
 
 = Restoring PKI Server =
 
-Transfer the `pki-tomcat.tar.gz` to `pki.example.com`, then unpack the file:
+Transfer the `pki-tomcat.tar.gz` to the new machine, then unpack the file:
 
 ----
 $ tar xzvf pki-tomcat.tar.gz -C /
