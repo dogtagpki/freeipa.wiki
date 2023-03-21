@@ -253,7 +253,7 @@ $ sed \
 
 = Updating CA Hostname and Port =
 
-Edit `/usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py`:
+Edit `/usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py` as follows:
 
 ----
 @register()
@@ -274,8 +274,39 @@ class ra(rabase.rabase, RestClient):
         )
 ----
 
+This change can also be done with this command:
+
+----
+$ sed \
+    -i "s/self\.ca_host, 443,/'pki.example.com', 8443,/g" \
+    /usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py
+----
+
 = Restarting HTTPD Service =
 
 ----
 $ systemctl restart httpd
 ----
+
+= Verification =
+
+----
+$ ipa cert-find
+----
+
+= To Do =
+
+* Add CLIs that are not available yet
+* Do not hardcode hostname
+* Supports other IPA operations (e.g. cert enrollment)
+* Replace AJP with HTTPS
+* Migrate DS Server
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/wiki/Backing-Up-PKI-Server[Backing Up PKI Server]
+* link:https://github.com/dogtagpki/pki/wiki/Restoring-PKI-Server[Restoring PKI Server]
+* link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-Serial-Numbers-v3[Configuring CA with Random Serial Numbers v3]
+
+
+
