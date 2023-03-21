@@ -8,6 +8,8 @@ This page assumes that the IPA server was already installed in `ipa.example.com`
 
 = Stopping PKI Server =
 
+Stop PKI server with the following command:
+
 ----
 $ pki-server stop --wait
 ----
@@ -256,7 +258,7 @@ $ cat subsystem.crt | pki-server \
 
 = Starting PKI Server =
 
-Start PKI server with the following command:
+Start PKI server on the new machine with the following command:
 
 ----
 $ systemctl daemon-reload
