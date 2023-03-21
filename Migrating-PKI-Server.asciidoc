@@ -27,6 +27,8 @@ $ tar czvf pki-tomcat.tar.gz \
     var/log/pki/pki-tomcat
 ----
 
+See also link:https://github.com/dogtagpki/pki/wiki/Backing-Up-PKI-Server[Backing Up PKI Server].
+
 = Restoring PKI Server =
 
 Transfer the `pki-tomcat.tar.gz` to `pki.example.com`, then unpack the file:
@@ -34,6 +36,8 @@ Transfer the `pki-tomcat.tar.gz` to `pki.example.com`, then unpack the file:
 ----
 $ tar xzvf pki-tomcat.tar.gz -C /
 ----
+
+See also link:https://github.com/dogtagpki/pki/wiki/Restoring-PKI-Server[Restoring PKI Server].
 
 = Configuring HTTP Proxy Ports =
 
@@ -80,6 +84,8 @@ $ pki-server ca-config-set dbs.request.id.generator random
 $ pki-server ca-config-set dbs.request.id.length 128
 ----
 
+See also link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-Serial-Numbers-v3[Configuring CA with Random Serial Numbers v3].
+
 = Configuring RSNv3 for Certificate ID Generator =
 
 ----
@@ -94,6 +100,8 @@ $ pki-server ca-config-unset dbs.randomSerialNumberCounter
 $ pki-server ca-config-set dbs.cert.id.generator random
 $ pki-server ca-config-set dbs.cert.id.length 128
 ----
+
+See also link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-Serial-Numbers-v3[Configuring CA with Random Serial Numbers v3].
 
 = Configuring Security Domain =
 
@@ -164,7 +172,7 @@ $ pki-server ca-config-set ca.sslserver.cert "$CERT"
 
 = Importing SSL Server Certificate into CA Database =
 
-To import the certificate request:
+Import the certificate request with the following command:
 
 ----
 $ pki-server ca-cert-request-import \
@@ -172,7 +180,7 @@ $ pki-server ca-cert-request-import \
     --profile serverCert.profile
 ----
 
-To import the certificate:
+Import the certificate with the following command:
 
 ----
 $ pki-server ca-cert-import \
@@ -183,7 +191,7 @@ $ pki-server ca-cert-import \
 
 = Updating Security Domain Subsystem =
 
-To remove the old subsystem:
+Remove the old subsystem with the following command:
 
 ----
 $ pki-server \
@@ -193,7 +201,7 @@ $ pki-server \
 
 *Note:* Use port `443` since the old PKI server sits behind IPA HTTP proxy.
 
-To add the new subsystem:
+Add the new subsystem with the following command:
 
 ----
 $ pki-server \
@@ -209,7 +217,7 @@ $ pki-server \
 
 = Updating Security Domain Subsystem User =
 
-To remove the old subsystem user:
+Remove the old subsystem user with the following command:
 
 ----
 $ pki-server \
@@ -217,7 +225,7 @@ $ pki-server \
     CA-ipa.example.com-8443
 ----
 
-To add a new subsystem user:
+Add the new subsystem user with the following command:
 
 ----
 $ pki-server \
@@ -228,7 +236,7 @@ $ pki-server \
     CA-pki.example.com-8443
 ----
 
-To assign the subsystem certificate to the new subsystem user:
+Assign the subsystem certificate to the new subsystem user with the following command:
 
 ----
 $ cat subsystem.crt | pki-server \
@@ -238,6 +246,8 @@ $ cat subsystem.crt | pki-server \
 
 = Starting PKI Server =
 
+Start PKI server with the following command:
+
 ----
 $ systemctl daemon-reload
 $ pki-server start --wait
@@ -245,15 +255,17 @@ $ pki-server start --wait
 
 = Updating HTTP Proxy =
 
+Update IPA's HTTP proxy with the following command:
+
 ----
 $ sed \
     -i 's/localhost/pki\.example\.com/g' \
     /etc/httpd/conf.d/ipa-pki-proxy.conf
 ----
 
-= Updating CA Hostname and Port =
+= Updating PKI Hostname and Port =
 
-Edit `/usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py` as follows:
+Update PKI hostname and port in `/usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py` as follows:
 
 ----
 @register()
@@ -284,11 +296,15 @@ $ sed \
 
 = Restarting HTTPD Service =
 
+Finally, restart IPA's HTTPD service with the following command:
+
 ----
 $ systemctl restart httpd
 ----
 
 = Verification =
+
+Verify PKI server migration with the following command:
 
 ----
 $ ipa cert-find
@@ -301,12 +317,3 @@ $ ipa cert-find
 * Supports other IPA operations (e.g. cert enrollment)
 * Replace AJP with HTTPS
 * Migrate DS Server
-
-= See Also =
-
-* link:https://github.com/dogtagpki/pki/wiki/Backing-Up-PKI-Server[Backing Up PKI Server]
-* link:https://github.com/dogtagpki/pki/wiki/Restoring-PKI-Server[Restoring PKI Server]
-* link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-Serial-Numbers-v3[Configuring CA with Random Serial Numbers v3]
-
-
-
