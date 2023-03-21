@@ -249,5 +249,33 @@ $ pki-server start --wait
 $ sed \
     -i 's/localhost/pki\.example\.com/g' \
     /etc/httpd/conf.d/ipa-pki-proxy.conf
+----
+
+= Updating CA Port =
+
+Edit `/usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py`:
+
+----
+@register()
+class ra(rabase.rabase, RestClient):
+
+    ...
+
+    def find(self, options):
+
+        ...
+
+        status, _, data = dogtag.https_request(
+            # self.ca_host, 443,
+            'pki.example.com', 8443,
+            url='/ca/rest/certs/search?size=%d' % (
+                 options.get('sizelimit', 0x7fffffff)),
+            ...
+        )
+----
+
+= Restarting HTTPD Service =
+
+----
 $ systemctl restart httpd
 ----
