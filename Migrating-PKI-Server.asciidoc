@@ -191,6 +191,8 @@ $ pki-server \
     "CA ipa.example.com 443"
 ----
 
+*Note:* Use port `443` since the old PKI server sits behind IPA HTTP proxy.
+
 To add the new subsystem:
 
 ----
@@ -202,6 +204,8 @@ $ pki-server \
     --domain-manager \
     "CA pki.example.com 8443"
 ----
+
+*Note:* Use port `8443` since the new PKI server does not sit behind IPA HTTP proxy.
 
 = Updating Security Domain Subsystem User =
 
