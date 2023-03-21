@@ -41,12 +41,16 @@ See also link:https://github.com/dogtagpki/pki/wiki/Restoring-PKI-Server[Restori
 
 = Configuring HTTP Proxy Ports =
 
+Remove HTTP proxy ports with the following commands:
+
 ----
 $ pki-server ca-config-unset proxy.securePort
 $ pki-server ca-config-unset proxy.unsecurePort
 ----
 
 = Configuring Plain LDAP Port for Internal Database =
+
+Configure plain LDAP port with the following commands:
 
 ----
 $ pki-server ca-config-set internaldb.ldapconn.host ipa.example.com
@@ -56,7 +60,7 @@ $ pki-server ca-config-set internaldb.ldapconn.secureConn false
 
 = Configuring Basic Authentication for Internal Database =
 
-To configure basic authentication:
+Configure basic authentication with the following commands:
 
 ----
 $ pki-server ca-config-unset internaldb.ldapauth.clientCertNickname
@@ -65,13 +69,15 @@ $ pki-server ca-config-set internaldb.ldapauth.bindDN "cn=Directory Manager"
 $ pki-server ca-config-set internaldb.ldapauth.bindPWPrompt internaldb
 ----
 
-To store the password:
+Store the password with the following command:
 
 ----
 $ pki-server password-add internaldb --password Secret.123
 ----
 
 = Configuring RSNv3 for Request ID Generator =
+
+Configure request ID generator with the following commands:
 
 ----
 $ pki-server ca-config-unset dbs.beginRequestNumber
@@ -87,6 +93,8 @@ $ pki-server ca-config-set dbs.request.id.length 128
 See also link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-Serial-Numbers-v3[Configuring CA with Random Serial Numbers v3].
 
 = Configuring RSNv3 for Certificate ID Generator =
+
+Configure certificate ID generator with the following commands:
 
 ----
 $ pki-server ca-config-unset dbs.beginSerialNumber
@@ -105,13 +113,15 @@ See also link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-S
 
 = Configuring Security Domain =
 
+Configure security domain with the following command:
+
 ----
 $ pki-server ca-config-set securitydomain.host pki.example.com
 ----
 
 = Generating New SSL Server Certificate =
 
-To remove the old SSL server certificate:
+Remove the old SSL server certificate with the following command:
 
 ----
 $ certutil -D \
@@ -120,7 +130,7 @@ $ certutil -D \
     -n "Server-Cert cert-pki-ca"
 ----
 
-To generate a new SSL server certificate:
+Generate a new SSL server certificate with the following commands:
 
 ----
 $ pki \
@@ -148,7 +158,7 @@ $ pki \
 
 = Updating SSL Server Certificate in CS.cfg =
 
-To update the certificate request:
+Update the certificate request with the following commands:
 
 ----
 $ openssl req \
@@ -159,7 +169,7 @@ $ CSR=$(cat sslserver.csr.der | base64 -w 0)
 $ pki-server ca-config-set ca.signing.certreq "$CSR"
 ----
 
-To update the certificate:
+Update the certificate with the following commands:
 
 ----
 $ openssl x509 \
@@ -312,8 +322,9 @@ $ ipa cert-find
 
 = To Do =
 
-* Add CLIs that are not available yet
+* Add missing CLIs
+* Support KRA migration
 * Do not hardcode hostname
-* Supports other IPA operations (e.g. cert enrollment)
+* Supports other IPA operations (e.g. enrollment, renewal, archival)
 * Replace AJP with HTTPS
 * Migrate DS Server
