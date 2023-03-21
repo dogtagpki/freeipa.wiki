@@ -325,8 +325,8 @@ $ ipa cert-find
 = To Do =
 
 * Add missing CLIs
-* Support KRA migration
 * Do not hardcode hostname
 * Supports other IPA operations (e.g. enrollment, renewal, archival)
 * Replace AJP with HTTPS
-* Migrate DS Server
+* Support KRA migration
+* Support DS migration
