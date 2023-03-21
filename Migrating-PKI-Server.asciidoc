@@ -121,7 +121,7 @@ Configure security domain with the following command:
 $ pki-server ca-config-set securitydomain.host pki.example.com
 ----
 
-= Generating New SSL Server Certificate =
+= Replacing SSL Server Certificate =
 
 Remove the old SSL server certificate with the following command:
 
