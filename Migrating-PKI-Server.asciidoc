@@ -160,6 +160,8 @@ $ pki \
     "Server-Cert cert-pki-ca"
 ----
 
+See also link:https://github.com/dogtagpki/pki/wiki/Generating-SSL-Server-Certificate[Generating SSL Server Certificate].
+
 = Updating SSL Server Certificate in CS.cfg =
 
 Update the certificate request with the following commands:
