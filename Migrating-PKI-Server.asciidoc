@@ -209,7 +209,7 @@ Remove the old subsystem with the following command:
 
 ----
 $ pki-server \
-    sd-host-del \
+    sd-subsystem-del \
     "CA ipa.example.com 443"
 ----
 
@@ -219,7 +219,7 @@ Add the new subsystem with the following command:
 
 ----
 $ pki-server \
-    sd-host-add \
+    sd-subsystem-add \
     --subsystem CA \
     --hostname pki.example.com \
     --secure-port 8443 \
