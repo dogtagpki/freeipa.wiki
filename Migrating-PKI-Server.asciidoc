@@ -6,6 +6,8 @@ This page describes the process to migrate the PKI server in an IPA server to an
 
 This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com`.
 
+The migration is done using backup and restore instead of cloning procedure to make sure all customization done by IPA is preserved.
+
 = Stopping PKI Server =
 
 Stop PKI server with the following command:
