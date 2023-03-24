@@ -210,9 +210,7 @@ $ pki-server ca-cert-import \
 Remove the old subsystem with the following command:
 
 ----
-$ pki-server \
-    sd-subsystem-del \
-    "CA ipa.example.com 443"
+$ pki-server sd-subsystem-del "CA ipa.example.com 443"
 ----
 
 *Note:* Use port `443` since the old PKI server sits behind IPA HTTP proxy.
@@ -220,8 +218,7 @@ $ pki-server \
 Add the new subsystem with the following command:
 
 ----
-$ pki-server \
-    sd-subsystem-add \
+$ pki-server sd-subsystem-add \
     --subsystem CA \
     --hostname pki.example.com \
     --secure-port 8443 \
@@ -233,19 +230,22 @@ $ pki-server \
 
 = Updating Security Domain Subsystem User =
 
+Remove the old subsystem user from the `Subsystem Group`:
+
+----
+$ pki-server ca-group-member-del "Subsystem Group" CA-ipa.example.com-8443
+----
+
 Remove the old subsystem user with the following command:
 
 ----
-$ pki-server \
-    ca-user-del \
-    CA-ipa.example.com-8443
+$ pki-server ca-user-del CA-ipa.example.com-8443
 ----
 
 Add the new subsystem user with the following command:
 
 ----
-$ pki-server \
-    ca-user-add \
+$ pki-server ca-user-add \
     --full-name "CA-pki.example.com-8443" \
     --type agentType \
     --state 1 \
@@ -255,9 +255,13 @@ $ pki-server \
 Assign the subsystem certificate to the new subsystem user with the following command:
 
 ----
-$ cat subsystem.crt | pki-server \
-    ca-user-cert-add \
-    CA-pki.example.com-8443
+$ cat subsystem.crt | pki-server ca-user-cert-add CA-pki.example.com-8443
+----
+
+Add the new subsystem user into the `Subsystem Group`:
+
+----
+$ pki-server ca-group-member-add "Subsystem Group" CA-pki.example.com-8443
 ----
 
 = Starting PKI Server =
