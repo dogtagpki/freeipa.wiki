@@ -2,7 +2,7 @@
 
 WARNING: This page is still under construction.
 
-This page describes the process to migrate the PKI server in an IPA server to another machine.
+This page describes the manual process to migrate the PKI server in an IPA server to another machine. In the future this process might be automated.
 
 This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com`.
 
