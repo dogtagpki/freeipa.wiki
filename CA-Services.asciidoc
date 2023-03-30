@@ -13,8 +13,13 @@
 = Certificates =
 
 * `/ca/ee/ca/getCertChain`
+* `/ca/ee/ca/profileSubmit`
 * `/ca/ee/ca/profileSubmitSSLClient`
+* `/ca/ee/ca/profileReview`
+* `/ca/ee/ca/profileProcess`
+* `/ca/ee/ca/profileList`
 * `/ca/ee/ca/checkRequest`
+* `/ca/ee/ca/displayCertFromRequest`
 * `/ca/agent/ca/doRevoke`
 * `/ca/agent/ca/doUnrevoke`
 * `/ca/rest/certs/search`
