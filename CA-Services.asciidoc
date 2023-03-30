@@ -1,0 +1,34 @@
+= General =
+
+* `/ca/admin/ca/getStatus`
+* `/ca/ee/ca/*`
+* `/ca/agent/ca/*`
+* `/ca/rest/*`
+
+= Authentication =
+
+* `/ca/rest/account/login`
+* `/ca/rest/account/logout`
+
+= Certificates =
+
+* `/ca/ee/ca/getCertChain`
+* `/ca/ee/ca/profileSubmitSSLClient`
+* `/ca/ee/ca/checkRequest`
+* `/ca/agent/ca/doRevoke`
+* `/ca/agent/ca/doUnrevoke`
+* `/ca/rest/certs/search`
+
+= LWCA =
+
+* `/ca/rest/authority/<id>/cert`
+* `/ca/rest/authority/<id>/chain`
+
+= CRL =
+
+* `/ca/ee/ca/getCRL`
+* `/ca/agent/ca/updateCRL`
+
+= OCSP =
+
+* `/ca/ocsp`
