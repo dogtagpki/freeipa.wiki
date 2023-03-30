@@ -1,3 +1,7 @@
+= Overview =
+
+This page describes CA services used by IPA.
+
 = General =
 
 * `/ca/admin/ca/getStatus`
