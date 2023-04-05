@@ -43,6 +43,15 @@ $ tar xzvf pki-tomcat.tar.gz -C /
 
 See also link:https://github.com/dogtagpki/pki/wiki/Restoring-PKI-Server[Restoring PKI Server].
 
+= Configuring HTTP Ports =
+
+Configure HTTP ports with the following commands:
+
+----
+$ pki-server http-connector-mod Unsecure --port 80
+$ pki-server http-connector-mod Secure --port 443
+----
+
 = Configuring HTTP Proxy Ports =
 
 Remove HTTP proxy ports with the following commands:
@@ -115,12 +124,13 @@ $ pki-server ca-config-set dbs.cert.id.length 128
 
 See also link:https://github.com/dogtagpki/pki/wiki/Configuring-CA-with-Random-Serial-Numbers-v3[Configuring CA with Random Serial Numbers v3].
 
-= Configuring Security Domain =
+= Configuring Security Domain Connection =
 
-Configure security domain with the following command:
+Configure security domain connection with the following commands:
 
 ----
 $ pki-server ca-config-set securitydomain.host pki.example.com
+$ pki-server ca-config-set service.securityDomainPort 443
 ----
 
 = Replacing SSL Server Certificate =
