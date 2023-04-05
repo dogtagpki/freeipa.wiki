@@ -223,22 +223,24 @@ Remove the old subsystem with the following command:
 $ pki-server sd-subsystem-del "CA ipa.example.com 443"
 ----
 
-*Note:* Use port `443` since the old PKI server sits behind IPA HTTP proxy.
-
 Add the new subsystem with the following command:
 
 ----
 $ pki-server sd-subsystem-add \
     --subsystem CA \
     --hostname pki.example.com \
-    --secure-port 8443 \
+    --unsecure-port 80 \
+    --secure-port 443 \
     --domain-manager \
-    "CA pki.example.com 8443"
+    "CA pki.example.com 443"
 ----
 
-*Note:* Use port `8443` since the new PKI server does not sit behind IPA HTTP proxy.
-
 = Updating Security Domain Subsystem User =
+
+**Note:**
+
+* Use port `8443` for the old PKI server it sits behind IPA HTTP proxy.
+* Use port `443` for the new PKI server it no longer sits behind IPA HTTP proxy.
 
 Remove the old subsystem user from the `Subsystem Group`:
 
@@ -256,22 +258,22 @@ Add the new subsystem user with the following command:
 
 ----
 $ pki-server ca-user-add \
-    --full-name "CA-pki.example.com-8443" \
+    --full-name "CA-pki.example.com-443" \
     --type agentType \
     --state 1 \
-    CA-pki.example.com-8443
+    CA-pki.example.com-443
 ----
 
 Assign the subsystem certificate to the new subsystem user with the following command:
 
 ----
-$ cat subsystem.crt | pki-server ca-user-cert-add CA-pki.example.com-8443
+$ cat subsystem.crt | pki-server ca-user-cert-add CA-pki.example.com-443
 ----
 
 Add the new subsystem user into the `Subsystem Group`:
 
 ----
-$ pki-server ca-group-member-add "Subsystem Group" CA-pki.example.com-8443
+$ pki-server ca-group-member-add "Subsystem Group" CA-pki.example.com-443
 ----
 
 = Starting PKI Server =
@@ -309,7 +311,7 @@ class ra(rabase.rabase, RestClient):
 
         status, _, data = dogtag.https_request(
             # self.ca_host, 443,
-            'pki.example.com', 8443,
+            'pki.example.com', 443,
             url='/ca/rest/certs/search?size=%d' % (
                  options.get('sizelimit', 0x7fffffff)),
             ...
@@ -321,7 +323,7 @@ This change can also be done with this command:
 ----
 $ sed \
     -i \
-    "s/self\.ca_host, 443,/'pki.example.com', 8443,/" \
+    "s/self\.ca_host, 443,/'pki.example.com', 443,/" \
     /usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py
 ----
 
