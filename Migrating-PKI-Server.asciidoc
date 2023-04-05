@@ -239,8 +239,8 @@ $ pki-server sd-subsystem-add \
 
 **Note:**
 
-* Use port `8443` for the old PKI server it sits behind IPA HTTP proxy.
-* Use port `443` for the new PKI server it no longer sits behind IPA HTTP proxy.
+* Use port `8443` for the old PKI server since it is behind IPA HTTP proxy.
+* Use port `443` for the new PKI server since it is no longer behind IPA HTTP proxy.
 
 Remove the old subsystem user from the `Subsystem Group`:
 
