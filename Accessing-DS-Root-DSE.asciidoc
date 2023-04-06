@@ -1,0 +1,92 @@
+= Overview =
+
+The root DSE provides information about the DS itself.
+
+= Accessing Root DSE =
+
+----
+$ ldapsearch \
+    -H ldap://$HOSTNAME \
+    -x \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    -b "" \
+    -s base \
+    -LLL    
+dn:
+objectClass: top
+namingContexts: dc=example,dc=com
+namingContexts: cn=changelog
+namingContexts: o=ipaca
+defaultnamingcontext: dc=example,dc=com
+supportedExtension: 2.16.840.1.113730.3.5.7
+supportedExtension: 2.16.840.1.113730.3.5.8
+supportedExtension: 2.16.840.1.113730.3.5.10
+supportedExtension: 2.16.840.1.113730.3.8.10.3
+supportedExtension: 2.16.840.1.113730.3.8.10.4
+supportedExtension: 2.16.840.1.113730.3.8.10.4.1
+supportedExtension: 2.16.840.1.113730.3.8.10.4.2
+supportedExtension: 1.3.6.1.4.1.4203.1.11.1
+supportedExtension: 2.16.840.1.113730.3.8.10.1
+supportedExtension: 2.16.840.1.113730.3.8.10.5
+supportedExtension: 2.16.840.1.113730.3.5.3
+supportedExtension: 2.16.840.1.113730.3.5.12
+supportedExtension: 2.16.840.1.113730.3.5.5
+supportedExtension: 2.16.840.1.113730.3.5.6
+supportedExtension: 2.16.840.1.113730.3.5.9
+supportedExtension: 2.16.840.1.113730.3.5.4
+supportedExtension: 2.16.840.1.113730.3.6.5
+supportedExtension: 2.16.840.1.113730.3.6.6
+supportedExtension: 2.16.840.1.113730.3.6.7
+supportedExtension: 2.16.840.1.113730.3.6.8
+supportedExtension: 1.3.6.1.4.1.4203.1.11.3
+supportedExtension: 1.3.6.1.4.1.1466.20037
+supportedControl: 2.16.840.1.113730.3.4.2
+supportedControl: 2.16.840.1.113730.3.4.3
+supportedControl: 2.16.840.1.113730.3.4.4
+supportedControl: 2.16.840.1.113730.3.4.5
+supportedControl: 1.2.840.113556.1.4.473
+supportedControl: 2.16.840.1.113730.3.4.9
+supportedControl: 2.16.840.1.113730.3.4.16
+supportedControl: 2.16.840.1.113730.3.4.15
+supportedControl: 2.16.840.1.113730.3.4.17
+supportedControl: 2.16.840.1.113730.3.4.19
+supportedControl: 1.3.6.1.1.13.1
+supportedControl: 1.3.6.1.1.13.2
+supportedControl: 1.3.6.1.4.1.42.2.27.8.5.1
+supportedControl: 1.3.6.1.4.1.4203.1.10.1
+supportedControl: 1.3.6.1.4.1.42.2.27.9.5.2
+supportedControl: 1.2.840.113556.1.4.319
+supportedControl: 1.3.6.1.4.1.42.2.27.9.5.8
+supportedControl: 1.3.6.1.4.1.4203.666.5.16
+supportedControl: 2.16.840.1.113730.3.8.10.6
+supportedControl: 2.16.840.1.113730.3.8.10.7
+supportedControl: 2.16.840.1.113730.3.4.14
+supportedControl: 2.16.840.1.113730.3.4.20
+supportedControl: 1.3.6.1.4.1.1466.29539.12
+supportedControl: 2.16.840.1.113730.3.4.12
+supportedControl: 2.16.840.1.113730.3.4.18
+supportedControl: 2.16.840.1.113730.3.4.13
+supportedControl: 1.3.6.1.4.1.4203.1.9.1.1
+supportedSASLMechanisms: EXTERNAL
+supportedSASLMechanisms: GSS-SPNEGO
+supportedSASLMechanisms: GSSAPI
+supportedSASLMechanisms: DIGEST-MD5
+supportedSASLMechanisms: CRAM-MD5
+supportedSASLMechanisms: LOGIN
+supportedSASLMechanisms: PLAIN
+supportedSASLMechanisms: ANONYMOUS
+supportedLDAPVersion: 2
+supportedLDAPVersion: 3
+vendorName: 389 Project
+vendorVersion: 389-Directory/2.2.6 B2023.066.0000
+dataversion: 020230406004024020230406004024020230406004024
+netscapemdsuffix: cn=ldap://dc=ipa,dc=example,dc=com:389
+lastusn: 1493
+changeLog: cn=changelog
+firstchangenumber: 0
+lastchangenumber: 0
+ipatopologypluginversion: 1.0
+ipatopologyismanaged: on
+ipaDomainLevel: 1
+----
