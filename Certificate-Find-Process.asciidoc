@@ -1,0 +1,20 @@
+The `ipa cert-find` is handled by link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1727[ra.find()].
+
+----
+status, _, data = dogtag.https_request(
+    self.ca_host, 443,
+    url='/ca/rest/certs/search?size=%d' % (
+        options.get('sizelimit', 0x7fffffff)),
+    client_certfile=None,
+    client_keyfile=None,
+    cafile=self.ca_cert,
+    method='POST',
+    headers={'Accept-Encoding': 'gzip, deflate',
+             'User-Agent': 'IPA',
+             'Content-Type': 'application/xml',
+             'Accept': 'application/xml'},
+    body=payload
+)
+----
+
+The `ca_host` is obtained from link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/masters.py#L52[find_providing_servers()].
