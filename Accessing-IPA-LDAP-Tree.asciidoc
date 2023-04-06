@@ -11,6 +11,7 @@ $ ldapsearch \
     -D "cn=Directory Manager" \
     -w Secret.123 \
     -b "cn=masters,cn=ipa,cn=etc,dc=example,dc=com" \
+    -o ldif_wrap=no \
     -LLL
 dn: cn=masters,cn=ipa,cn=etc,dc=example,dc=com
 objectClass: nsContainer
