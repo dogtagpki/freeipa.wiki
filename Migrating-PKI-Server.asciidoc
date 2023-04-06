@@ -285,9 +285,9 @@ $ systemctl daemon-reload
 $ pki-server start --wait
 ----
 
-= Updating HTTP Proxy =
+= Updating IPA HTTP Proxy =
 
-Update IPA's HTTP proxy with the following command:
+Update IPA HTTP proxy with the following command:
 
 ----
 $ sed \
@@ -295,41 +295,53 @@ $ sed \
     /etc/httpd/conf.d/ipa-pki-proxy.conf
 ----
 
-= Updating PKI Hostname and Port =
+= Updating IPA CA Service =
 
-Update PKI hostname and port in `/usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py` as follows:
-
-----
-@register()
-class ra(rabase.rabase, RestClient):
-
-    ...
-
-    def find(self, options):
-
-        ...
-
-        status, _, data = dogtag.https_request(
-            # self.ca_host, 443,
-            'pki.example.com', 443,
-            url='/ca/rest/certs/search?size=%d' % (
-                 options.get('sizelimit', 0x7fffffff)),
-            ...
-        )
-----
-
-This change can also be done with this command:
+Delete the old CA service with the following command:
 
 ----
-$ sed \
-    -i \
-    "s/self\.ca_host, 443,/'pki.example.com', 443,/" \
-    /usr/lib/python3.11/site-packages/ipaserver/plugins/dogtag.py
+$ ldapdelete \
+    -H ldaps://ipa.example.com \
+    -x \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    "cn=CA,cn=ipa.example.com,cn=masters,cn=ipa,cn=etc,dc=example,dc=com"
 ----
 
-= Restarting HTTPD Service =
+Add the new CA service with the following command:
 
-Finally, restart IPA's HTTPD service with the following command:
+----
+$ ldapadd \
+    -H ldaps://ipa.example.com \
+    -x \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
+dn: cn=pki.example.com,cn=masters,cn=ipa,cn=etc,dc=example,dc=com
+objectClass: top
+objectClass: nsContainer
+objectClass: ipaReplTopoManagedServer
+objectClass: ipaConfigObject
+objectClass: ipaSupportedDomainLevelConfig
+cn: pki.example.com
+ipaReplTopoManagedSuffix: dc=example,dc=com
+ipaReplTopoManagedSuffix: o=ipaca
+ipaMinDomainLevel: 1
+ipaMaxDomainLevel: 1
+
+dn: cn=CA,cn=pki.example.com,cn=masters,cn=ipa,cn=etc,dc=example,dc=com
+objectClass: nsContainer
+objectClass: ipaConfigObject
+objectClass: top
+cn: CA
+ipaConfigString: startOrder 50
+ipaConfigString: caRenewalMaster
+ipaConfigString: enabledService
+EOF
+----
+
+= Restarting IPA HTTPD Service =
+
+Finally, restart IPA HTTPD service with the following command:
 
 ----
 $ systemctl restart httpd
