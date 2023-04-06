@@ -96,7 +96,7 @@ Verify that the following information is correct:
 
 = Accessing DS =
 
-* link:Accessing-DS-Root-DSE[Accessing DS RootDSE]
+* link:Accessing-DS-Root-DSE[Accessing DS Root DSE]
 * link:Accessing-PKI-Database[Accessing PKI Database]
 
 = See Also =
