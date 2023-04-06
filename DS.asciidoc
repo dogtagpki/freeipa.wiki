@@ -94,9 +94,10 @@ Verify that the following information is correct:
 * validity dates
 * certificate usages
 
-= Accessing PKI Database =
+= Accessing DS =
 
-See link:Accessing-PKI-Database[Accessing PKI Database].
+* link:Accessing-DS-Root-DSE[Accessing DS RootDSE]
+* link:Accessing-PKI-Database[Accessing PKI Database]
 
 = See Also =
 
