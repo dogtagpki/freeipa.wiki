@@ -1,3 +1,21 @@
+= Packaging =
+
+* link:Packaging[Packaging]
+
+= Installation =
+
+* link:CA-Installation-Process[CA Installation Process]
+* link:KRA-Installation-Process[KRA Installation Process]
+* link:ACME-Installation-Process[ACME Installation Process]
+* link:Cloning[Cloning]
+
+= Services =
+
+* link:CA-Services[CA Services]
+* link:KRA-Services[KRA Services]
+
+= Other =
+
 * link:Plugins[Plugins]
 * link:DS[DS]
 * link:Certificate-Profiles[Certificate Profiles]
@@ -5,14 +23,11 @@
 * link:CRL-Generation[CRL Generation]
 * link:Password-Vault-Development[Password Vault Development]
 * link:ACME-Responder-Development[ACME Responder Development]
-* link:Cloning[Cloning]
-* link:Packaging[Packaging]
 * link:SCEP[SCEP]
-* link:https://bugzilla.redhat.com/show_bug.cgi?id=1405935[Bug #1405935: Support in IPA for HSM boxes]
-* link:CA-Installation-Process[CA Installation Process]
-* link:KRA-Installation-Process[KRA Installation Process]
-* link:ACME-Installation-Process[ACME Installation Process]
 * link:Certmonger[Certmonger]
 * link:VLV[VLV]
-* link:CA-Services[CA Services]
-* link:KRA-Services[KRA Services]
+
+= See Also =
+
+* link:https://fedorahosted.org/freeipa/ticket/5298[IPA Ticket #5298: dogtaginstance.py adds redundant parameters]
+* link:https://bugzilla.redhat.com/show_bug.cgi?id=1405935[Bug #1405935: Support in IPA for HSM boxes]
