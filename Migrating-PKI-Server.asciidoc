@@ -361,7 +361,7 @@ $ ipa cert-find
 * Do not hardcode PKI hostname and port
 * Replace AJP with HTTPS
 * Remove old PKI server
-* Supports other IPA operations (e.g. enrollment, renewal, archival)
+* Support other IPA operations (e.g. enrollment, renewal, archival)
 * Support KRA migration
 * Support ACME migration
 * Support LWCA migration
