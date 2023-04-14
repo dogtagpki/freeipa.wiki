@@ -2,9 +2,9 @@
 
 WARNING: This page is still under construction.
 
-This page describes the manual process to migrate the PKI server in an IPA server to another machine. In the future this process might be automated.
+This page describes the manual process to migrate the PKI server in an IPA server to another machine. In the future this process can be automated.
 
-This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com`.
+This page assumes that the IPA server was already installed in `ipa.example.com` and the PKI server will be migrated to `pki.example.com` while the rest of IPA processes (e.g. DS, Kerberos) will continue to run on `ipa.example.com`.
 
 The migration is done using backup and restore instead of cloning procedure to make sure all customization done by IPA is preserved.
 
