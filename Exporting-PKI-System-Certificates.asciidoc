@@ -1,0 +1,8 @@
+----
+$ pki \
+    -d /etc/pki/pki-tomcat/alias \
+    -f /etc/pki/pki-tomcat/password.conf \
+    pkcs12-export \
+    --pkcs12 server.p12 \
+    --pkcs12-password Secret.123
+----
