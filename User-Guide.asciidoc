@@ -4,6 +4,7 @@
 * link:Enrolling-Server-Certificate[Enrolling Server Certificate]
 * link:DS-Certificates[DS Certificates]
 * link:PKI-Certificates[PKI Certificates]
+* link:Exporting-PKI-System-Certificates[Exporting PKI System Certificates]
 * link:HTTPD-Certificates[HTTPD Certificates]
 * link:Renewing-CA-Certificate[Renewing CA Certificate]
 * link:Renewing-System-Certificates[Renewing System Certificates]
