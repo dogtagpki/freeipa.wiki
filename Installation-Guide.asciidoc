@@ -12,6 +12,7 @@ For older IPA versions see the following pages:
 
 = Installing IPA Server =
 
+* link:https://www.freeipa.org/page/V3/CA-less_install[Installing IPA Server without CA]
 * link:Installing-IPA-Server-with-CA[Installing IPA Server with CA]
 * link:Installing-IPA-Server-with-CA-and-KRA[Installing IPA Server with CA and KRA]
 * link:Installing-IPA-Client[Installing IPA Client]
