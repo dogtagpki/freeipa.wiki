@@ -1,6 +1,7 @@
 = Certificates =
 
 * link:Listing-Certificates[Listing Certificates]
+* link:Enrolling-Server-Certificate[Enrolling Server Certificate]
 * link:DS-Certificates[DS Certificates]
 * link:PKI-Certificates[PKI Certificates]
 * link:HTTPD-Certificates[HTTPD Certificates]
