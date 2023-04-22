@@ -1,12 +1,26 @@
+= Certificates =
+
 * link:DS-Certificates[DS Certificates]
 * link:PKI-Certificates[PKI Certificates]
 * link:HTTPD-Certificates[HTTPD Certificates]
-* link:CRL-Publishing[CRL Publishing]
-* link:Password-Vault[Password Vault]
-* link:ACME-Responder[ACME Responder]
 * link:Renewing-CA-Certificate[Renewing CA Certificate]
 * link:Renewing-System-Certificates[Renewing System Certificates]
 * link:https://github.com/dogtagpki/pki/wiki/Renewing-Admin-Certificate[Renewing Admin Certificate]
-* link:Managing-CRL-Generation[Managing CRL Generation]
-* link:Managing-Replication-Agreements[Managing Replication Agreements]
 * link:Managing-LWCA[Managing LWCA]
+
+= CRL =
+
+* link:CRL-Publishing[CRL Publishing]
+* link:Managing-CRL-Generation[Managing CRL Generation]
+
+= ACME Responder =
+
+* link:ACME-Responder[ACME Responder]
+
+= Password Vault =
+
+* link:Password-Vault[Password Vault]
+
+= Replication =
+
+* link:Managing-Replication-Agreements[Managing Replication Agreements]
