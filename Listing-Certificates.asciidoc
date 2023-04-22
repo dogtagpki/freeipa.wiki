@@ -1,0 +1,108 @@
+----
+$ ipa cert-find
+-----------------------
+10 certificates matched
+-----------------------
+  Issuing CA: ipa
+  Subject: CN=Certificate Authority,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:03:28 2023 UTC
+  Not After: Wed Apr 22 16:03:28 2043 UTC
+  Serial number: 1
+  Serial number (hex): 0x1
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=OCSP Subsystem,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:03:35 2023 UTC
+  Not After: Fri Apr 11 16:03:35 2025 UTC
+  Serial number: 2
+  Serial number (hex): 0x2
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=ipa.example.com,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:03:43 2023 UTC
+  Not After: Fri Apr 11 16:03:43 2025 UTC
+  Serial number: 3
+  Serial number (hex): 0x3
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=CA Subsystem,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:03:51 2023 UTC
+  Not After: Fri Apr 11 16:03:51 2025 UTC
+  Serial number: 4
+  Serial number (hex): 0x4
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=CA Audit,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:03:59 2023 UTC
+  Not After: Fri Apr 11 16:03:59 2025 UTC
+  Serial number: 5
+  Serial number (hex): 0x5
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=ipa-ca-agent,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:04:09 2023 UTC
+  Not After: Fri Apr 11 16:04:09 2025 UTC
+  Serial number: 6
+  Serial number (hex): 0x6
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=IPA RA,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:05:24 2023 UTC
+  Not After: Fri Apr 11 16:05:24 2025 UTC
+  Serial number: 7
+  Serial number (hex): 0x7
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=ipa.example.com,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:05:44 2023 UTC
+  Not After: Tue Apr 22 16:05:44 2025 UTC
+  Serial number: 8
+  Serial number (hex): 0x8
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=ipa.example.com,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:06:31 2023 UTC
+  Not After: Tue Apr 22 16:06:31 2025 UTC
+  Serial number: 9
+  Serial number (hex): 0x9
+  Status: VALID
+  Revoked: False
+
+  Issuing CA: ipa
+  Subject: CN=ipa.example.com,O=EXAMPLE.COM
+  Issuer: CN=Certificate Authority,O=EXAMPLE.COM
+  Not Before: Sat Apr 22 16:06:40 2023 UTC
+  Not After: Tue Apr 22 16:06:40 2025 UTC
+  Serial number: 10
+  Serial number (hex): 0xA
+  Status: VALID
+  Revoked: False
+-----------------------------
+Number of entries returned 10
+-----------------------------
+----
