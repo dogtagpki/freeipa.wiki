@@ -24,6 +24,7 @@ For older IPA versions see the following pages:
 
 * link:Installing-PKI-Admin-Certificate[Installing PKI Admin Certificate]
 * link:Migrating-PKI-Server[Migrating PKI Server]
+* link:Exporting-Certificate-Records[Exporting Certificate Records]
 
 = See Also =
 
