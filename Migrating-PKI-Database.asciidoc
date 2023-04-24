@@ -11,7 +11,7 @@ $ ldapsearch \
     > ca.ldif
 ----
 
-= Replacing Base DN =
+= Replacing CA Database Base DN =
 
 ----
 $ sed \
