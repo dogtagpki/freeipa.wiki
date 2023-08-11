@@ -4,3 +4,4 @@
 * link:https://github.com/freeipa/freeipa/blob/master/ipaserver/install/ipa_crlgen_manage.py[ipa_crlgen_manage.py]
 * link:https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L1408[setup_crlgen()]
 * link:https://www.freeipa.org/page/V4/Promotion_to_CRL_generation_master[Promotion to CRL generation master]
+* link:https://www.freeipa.org/page/Howto/Promote_CA_to_Renewal_and_CRL_Master.html[Promote CA to Renewal and CRL Master]
