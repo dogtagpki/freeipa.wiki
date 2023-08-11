@@ -2,5 +2,10 @@
 
 The certificate renewal code is stored in the following files:
 
-* link:https://github.com/freeipa/freeipa/blob/master/install/restart_scripts/renew_ca_cert[install/restart_scripts/renew_ca_cert]
-* link:https://github.com/freeipa/freeipa/blob/master/install/restart_scripts/renew_ra_cert[install/restart_scripts/renew_ra_cert]
+* link:https://github.com/freeipa/freeipa/blob/master/install/restart_scripts/renew_ca_cert.in[install/restart_scripts/renew_ca_cert.in]
+* link:https://github.com/freeipa/freeipa/blob/master/install/restart_scripts/renew_ra_cert.in[install/restart_scripts/renew_ra_cert.in]
+
+= See Also =
+
+* link:https://github.com/freeipa/freeipa/blob/master/ipaserver/install/cainstance.py#L1154[CAInstance.set_renewal_master()]
+* link:https://www.freeipa.org/page/Howto/Promote_CA_to_Renewal_and_CRL_Master.html[Promote CA to Renewal and CRL Master]
