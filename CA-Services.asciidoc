@@ -68,7 +68,7 @@ This page describes CA services used by IPA.
 = OCSP =
 
 * `/ca/ocsp`
-** link:https://github.com/dogtagpki/pki/wiki/Configuring-Internal-OCSP-Responder[Configuring Internal OCSP Responder]
+** link:https://github.com/dogtagpki/pki/wiki/OCSP-Service[OCSP Service]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/acmeIPAServerCert.cfg#L62[acmeIPAServerCert.cfg]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/caIPAserviceCert.cfg#L48[caIPAserviceCert.cfg]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/caIPAserviceCert.UPGRADE.cfg#L48[caIPAserviceCert.UPGRADE.cfg]
