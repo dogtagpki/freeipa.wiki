@@ -42,8 +42,18 @@ This page describes CA services used by IPA.
 
 = LWCA =
 
-* `/ca/rest/authority/<id>/cert`
-* `/ca/rest/authority/<id>/chain`
+* `GET /ca/rest/authority/<id>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2086-L2087[ra_lightweight_ca.read_ca()]
+* `POST /ca/rest/authority`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2070-L2077[ra_lightweight_ca.create_ca()]
+* `POST /ca/rest/authority/<id>/enable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2114-L2117[ra_lightweight_ca.enable_ca()]
+* `POST /ca/rest/authority/<id>/disable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2108-L2111[ra_lightweight_ca.disable_ca()]
+* `GET /ca/rest/authority/<id>/cert`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2096-L2098[ra_lightweight_ca.read_ca_cert()]
+* `GET /ca/rest/authority/<id>/chain`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2102-L2104[ra_lightweight_ca.read_ca_chain()]
 
 = CRL =
 
