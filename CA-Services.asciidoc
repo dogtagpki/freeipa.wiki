@@ -4,7 +4,7 @@ This page describes CA services used by IPA.
 
 = General =
 
-* `/ca/admin/ca/getStatus`
+* link:https://github.com/dogtagpki/pki/wiki/GetStatus-Service[GetStatus Service]: `/ca/admin/ca/getStatus`
 * `/ca/ee/ca/*`
 * `/ca/agent/ca/*`
 * `/ca/rest/*`
@@ -16,7 +16,7 @@ This page describes CA services used by IPA.
 
 = Certificates =
 
-* `/ca/ee/ca/getCertChain`
+* link:https://github.com/dogtagpki/pki/wiki/CA-EE-Get-Certificate-Chain[CA EE Get Certificate Chain]: `/ca/ee/ca/getCertChain`
 * `/ca/ee/ca/profileSubmit`
 * `/ca/ee/ca/profileSubmitSSLClient`
 * `/ca/ee/ca/profileReview`
