@@ -12,7 +12,11 @@ This page describes KRA services used by IPA.
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L844[vault_del.post_callback()]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1081[vault_archive_internal.execute()]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1158[vault_retrieve_internal.execute()]
-* `pki.crypto`
+* `pki.crypto.CryptographyCryptoProvider`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1973-L1976[kra.get_client()]
 * `pki.key`
 * `pki.kra.KRAClient`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1080-L1106[vault_archive_internal.execute()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]
