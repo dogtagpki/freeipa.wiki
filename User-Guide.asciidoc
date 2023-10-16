@@ -1,3 +1,7 @@
+= Certificate Authority =
+
+* link:Managing-LWCA[Managing LWCA]
+
 = Certificates =
 
 * link:Listing-Certificates[Listing Certificates]
@@ -9,7 +13,6 @@
 * link:Renewing-CA-Certificate[Renewing CA Certificate]
 * link:Renewing-System-Certificates[Renewing System Certificates]
 * link:https://github.com/dogtagpki/pki/wiki/Renewing-Admin-Certificate[Renewing Admin Certificate]
-* link:Managing-LWCA[Managing LWCA]
 
 = CRL =
 
