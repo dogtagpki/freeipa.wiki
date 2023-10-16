@@ -55,7 +55,7 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Search-Certificates-REST-API[CA Search Certificates REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1824-L1838[ra.find()]
 * `POST /ca/rest/certrequests`
-link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1013C17-L1015[ra.request_certificate()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1013C17-L1015[ra.request_certificate()]
 * `GET /ca/rest/certrequests/<id>`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L806[ra.check_request_status()]
 * `GET /ca/rest/certs/<id>`
