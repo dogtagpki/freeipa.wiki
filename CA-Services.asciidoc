@@ -39,6 +39,10 @@ This page describes CA services used by IPA.
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1076
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1095
 * `/ca/ee/ca/profileProcess`
+** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_639
+** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1084
+** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1104
+** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1113
 * `/ca/ee/ca/profileList`
 * `/ca/ee/ca/checkRequest`
 * `/ca/ee/ca/displayCertFromRequest`
