@@ -5,6 +5,9 @@ This page describes KRA services used by IPA.
 = Python API =
 
 * `pki.client.PKIConnection`
+** https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in#L61C12-L65[get_conn()]
+** https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L82-L87[get_security_domain()]
+** https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1980-L1986[kra.get_client()]
 * `pki.account`
 * `pki.crypto`
 * `pki.key`
