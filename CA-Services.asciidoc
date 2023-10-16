@@ -52,6 +52,8 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/ipa-pki-proxy.conf.template#L47-L48[ipa-pki-proxy.conf.template]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L301-L308[CAInstance.crl_rewriterule]
 * `/ca/agent/ca/updateCRL`
+** link:https://github.com/dogtagpki/pki/wiki/UpdateCRL-Service[UpdateCRL Service]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1896-L1902[RestClient.updateCRL()]
 
 = OCSP =
 
