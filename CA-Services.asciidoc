@@ -58,3 +58,4 @@ This page describes CA services used by IPA.
 = OCSP =
 
 * `/ca/ocsp`
+** link:https://github.com/dogtagpki/pki/wiki/Configuring-Internal-OCSP-Responder[Configuring Internal OCSP Responder]
