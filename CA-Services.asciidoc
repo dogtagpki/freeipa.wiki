@@ -6,7 +6,7 @@ This page describes CA services used by IPA.
 
 * `/ca/admin/ca/getStatus`
 ** link:https://github.com/dogtagpki/pki/wiki/GetStatus-Service[GetStatus Service]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L139[dogtag.ca_status()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L149-L152[dogtag.ca_status()]
 * `/ca/ee/ca/*`
 * `/ca/agent/ca/*`
 * `/ca/rest/*`
@@ -20,7 +20,7 @@ This page describes CA services used by IPA.
 
 * `/ca/ee/ca/getCertChain`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-EE-Get-Certificate-Chain[CA EE Get Certificate Chain]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L86[dogtag.get_ca_certchain()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L96[dogtag.get_ca_certchain()]
 * `/ca/ee/ca/profileSubmit`
 * `/ca/ee/ca/profileSubmitSSLClient`
 * `/ca/ee/ca/profileReview`
@@ -31,6 +31,8 @@ This page describes CA services used by IPA.
 * `/ca/agent/ca/doRevoke`
 * `/ca/agent/ca/doUnrevoke`
 * `/ca/rest/certs/search`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Search-Certificates-REST-API[CA Search Certificates REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1824-L1838[ra.find()]
 
 = LWCA =
 
