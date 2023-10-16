@@ -6,7 +6,7 @@ This page describes CA services used by IPA.
 
 = General =
 
-* `/ca/admin/ca/getStatus`
+* `POST /ca/admin/ca/getStatus`
 ** link:https://github.com/dogtagpki/pki/wiki/GetStatus-Service[GetStatus Service]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L149-L152[dogtag.ca_status()]
 * `/ca/ee/ca/*`
