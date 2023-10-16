@@ -27,28 +27,28 @@ This page describes CA services used by IPA.
 * `GET /ca/ee/ca/getCertChain`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-EE-Get-Certificate-Chain[CA EE Get Certificate Chain]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L96[dogtag.get_ca_certchain()]
-* `/ca/ee/ca/profileSubmit`
+* `POST /ca/ee/ca/profileSubmit`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_517
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1020
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1053
-* `/ca/ee/ca/profileSubmitSSLClient`
+* `POST /ca/ee/ca/profileSubmitSSLClient`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_517
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/certs.py#L482-L488[CertDB.issue_server_cert()]
-* `/ca/ee/ca/profileReview`
+* `GET /ca/ee/ca/profileReview`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_639
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1076
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1095
-* `/ca/ee/ca/profileProcess`
+* `POST /ca/ee/ca/profileProcess`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_639
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1084
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1104
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1113
-* `/ca/ee/ca/profileList`
+* `GET /ca/ee/ca/profileList`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_666
-* `/ca/ee/ca/checkRequest`
+* `GET /ca/ee/ca/checkRequest`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_616
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1137
-* `/ca/ee/ca/displayCertFromRequest`
+* `GET /ca/ee/ca/displayCertFromRequest`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_655
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1146
 * `/ca/agent/ca/doRevoke`
