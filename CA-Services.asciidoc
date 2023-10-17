@@ -62,7 +62,7 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1132[ra.revoke_certificate()]
 * `POST /ca/rest/agent/certs/<id>/unrevoke`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Unrevoke-Certificate-REST-API[CA Unrevoke Certificate REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1231[ra.agent/certs/{}/unrevoke()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1231[ra.take_certificate_off_hold()]
 
 = Certificate Requests =
 
