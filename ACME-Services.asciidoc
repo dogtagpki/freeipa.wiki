@@ -4,7 +4,14 @@
 
 This page describes ACME services used by IPA.
 
-= ACME =
+= ACME Installation =
+
+* `pki-server acme-create`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1558[CAInstance.setup_acme()]
+* `pki-server acme-deploy`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1576[CAInstance.setup_acme()]
+
+= ACME Management =
 
 * `POST /acme/login`
 ** link:https://github.com/dogtagpki/pki/wiki/PKI-ACME-Login-REST-API[PKI ACME Login REST API]
