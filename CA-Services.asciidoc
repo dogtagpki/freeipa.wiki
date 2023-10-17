@@ -121,3 +121,8 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/KDCs_PKINIT_Certs.cfg#L48[KDCs_PKINIT_Certs.cfg]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/server/upgrade.py#L497-L502[ca_add_default_ocsp_uri()]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L1008-L1009[PKIIniLoader.{underscore}_init__()]
+
+= Security Domain =
+
+* `DELETE /ca/securityDomain/hosts/<id>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1698-L1701[ra_securitydomain.delete_domain()]
