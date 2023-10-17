@@ -4,6 +4,13 @@
 
 This page describes CA services used by IPA.
 
+= Configuration =
+
+* `pki-server ca-config-set`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L269[IPAACMEManage.pruning.ca_config_set()]
+* `pki-server ca-config-show`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L277-L278[IPAACMEManage.pruning.ca_config_show()]
+
 = General =
 
 * `POST /ca/admin/ca/getStatus`
