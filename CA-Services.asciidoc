@@ -52,6 +52,7 @@ This page describes CA services used by IPA.
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_655
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1146
 * `GET /ca/rest/certs/<id>`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Retrieve-Certificate-REST-API[CA Retrieve Certificate REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L902[ra.get_certificate()]
 * `POST /ca/rest/certs/search`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Search-Certificates-REST-API[CA Search Certificates REST API]
@@ -63,7 +64,7 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Unrevoke-Certificate-REST-API[CA Unrevoke Certificate REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1231[ra.agent/certs/{}/unrevoke()]
 
-= Certificate Profiles =
+= Certificate Requests =
 
 * `POST /ca/rest/certrequests`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1013C17-L1015[ra.request_certificate()]
