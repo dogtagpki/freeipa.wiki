@@ -1,0 +1,16 @@
+:underscore: _
+
+= Overview =
+
+This page describes ACME services used by IPA.
+
+= ACME =
+
+* `POST /acme/login`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L100[acme_state.{underscore}_enter__()]
+* `POST /acme/logout`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L112[acme_state.{underscore}_exit__()]
+* `POST /acme/enable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L119[acme_state.enable()]
+* `POST /acme/disable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L125-L126[acme_state.disable()]
