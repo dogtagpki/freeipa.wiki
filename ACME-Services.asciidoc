@@ -7,8 +7,10 @@ This page describes ACME services used by IPA.
 = ACME Installation =
 
 * `pki-server acme-create`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Server-ACME-CLI[PKI Server ACME CLI]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1558[CAInstance.setup_acme()]
 * `pki-server acme-deploy`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Server-ACME-CLI[PKI Server ACME CLI]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1576[CAInstance.setup_acme()]
 
 = ACME Management =
