@@ -51,10 +51,6 @@ This page describes CA services used by IPA.
 * `GET /ca/ee/ca/displayCertFromRequest`
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_655
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1146
-* `POST /ca/rest/certrequests`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1013C17-L1015[ra.request_certificate()]
-* `GET /ca/rest/certrequests/<id>`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L806[ra.check_request_status()]
 * `GET /ca/rest/certs/<id>`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L902[ra.get_certificate()]
 * `POST /ca/rest/certs/search`
@@ -65,20 +61,44 @@ This page describes CA services used by IPA.
 * `POST /ca/rest/agent/certs/<id>/unrevoke`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1231[ra.agent/certs/{}/unrevoke()]
 
+= Certificate Profiles =
+
+* `POST /ca/rest/certrequests`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1013C17-L1015[ra.request_certificate()]
+* `GET /ca/rest/certrequests/<id>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L806[ra.check_request_status()]
+
+= Certificate Profiles =
+
+* `POST /ca/rest/profiles/raw`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1565-L1571[ra_certprofile.create_profile()]
+* `GET /ca/rest/profiles/<id>/raw`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1577-L1578[ra_certprofile.read_profile()]
+* `PUT /ca/rest/profiles/<id>/raw`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1585-L1591[ra_certprofile.update_profile()]
+* `POST /ca/rest/profiles/<id>?action=enable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1597[ra_certprofile.enable_profile()]
+* `POST /ca/rest/profiles/<id>?action=disable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1603[ra_certprofile.disable_profile()]
+* `DELETE /ca/rest/profiles/<id>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1609[ra_certprofile.delete_profile()]
+
 = LWCA =
 
-* `GET /ca/rest/authority/<id>`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2086-L2087[ra_lightweight_ca.read_ca()]
-* `POST /ca/rest/authority`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2070-L2077[ra_lightweight_ca.create_ca()]
-* `POST /ca/rest/authority/<id>/enable`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2114-L2117[ra_lightweight_ca.enable_ca()]
-* `POST /ca/rest/authority/<id>/disable`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2108-L2111[ra_lightweight_ca.disable_ca()]
-* `GET /ca/rest/authority/<id>/cert`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2096-L2098[ra_lightweight_ca.read_ca_cert()]
-* `GET /ca/rest/authority/<id>/chain`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L2102-L2104[ra_lightweight_ca.read_ca_chain()]
+* `POST /ca/rest/authorities`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1630-L1637[ra_lightweight_ca.create_ca()]
+* `GET /ca/rest/authorities/<id>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1647-L1648[ra_lightweight_ca.read_ca()]
+* `POST /ca/rest/authorities/<id>/enable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1675-L1678[ra_lightweight_ca.enable_ca()]
+* `POST /ca/rest/authorities/<id>/disable`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1669-L1672[ra_lightweight_ca.disable_ca()]
+* `GET /ca/rest/authorities/<id>/cert`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1657-L1659[ra_lightweight_ca.read_ca_cert()]
+* `GET /ca/rest/authorities/<id>/chain`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1663-L1665[ra_lightweight_ca.read_ca_chain()]
+* `DELETE /ca/rest/authorities/<id>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1681[ra_lightweight_ca.delete_ca()]
 
 = CRL =
 
