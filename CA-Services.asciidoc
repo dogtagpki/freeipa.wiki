@@ -4,13 +4,6 @@
 
 This page describes CA services used by IPA.
 
-= Configuration =
-
-* `pki-server ca-config-set`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L269[IPAACMEManage.pruning.ca_config_set()]
-* `pki-server ca-config-show`
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L277-L278[IPAACMEManage.pruning.ca_config_show()]
-
 = General =
 
 * `POST /ca/admin/ca/getStatus`
@@ -90,7 +83,7 @@ This page describes CA services used by IPA.
 * `DELETE /ca/rest/profiles/<id>`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1609[ra_certprofile.delete_profile()]
 
-= LWCA =
+= Certificate Authorities =
 
 * `POST /ca/rest/authorities`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1630-L1637[ra_lightweight_ca.create_ca()]
@@ -106,6 +99,15 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1663-L1665[ra_lightweight_ca.read_ca_chain()]
 * `DELETE /ca/rest/authorities/<id>`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1681[ra_lightweight_ca.delete_ca()]
+
+= Certificate Pruning =
+
+* `pki-server ca-config-set jobsScheduler.job.pruning.<name>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L269[IPAACMEManage.pruning.ca_config_set()]
+* `pki-server ca-config-show jobsScheduler.job.pruning.<name>`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L277-L278[IPAACMEManage.pruning.ca_config_show()]
+* `pki ca-job-start pruning`
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L317C26-L319[IPAACMEManage.pruning.run_pruning()]
 
 = CRL =
 
