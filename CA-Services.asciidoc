@@ -106,10 +106,13 @@ This page describes CA services used by IPA.
 = Certificate Pruning =
 
 * `pki-server ca-config-set jobsScheduler.job.pruning.<name>`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Server-Subsystem-Configuration-CLI[PKI Server Subsystem Configuration CLI]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L269[IPAACMEManage.pruning.ca_config_set()]
 * `pki-server ca-config-show jobsScheduler.job.pruning.<name>`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Server-Subsystem-Configuration-CLI[PKI Server Subsystem Configuration CLI]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L277-L278[IPAACMEManage.pruning.ca_config_show()]
 * `pki ca-job-start pruning`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Job-CLI[PKI Job CLI]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L317C26-L319[IPAACMEManage.pruning.run_pruning()]
 
 = CRL =
