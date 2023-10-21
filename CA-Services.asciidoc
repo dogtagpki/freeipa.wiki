@@ -28,6 +28,7 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/CA-EE-Get-Certificate-Chain[CA EE Get Certificate Chain]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipapython/dogtag.py#L96[dogtag.get_ca_certchain()]
 * `POST /ca/ee/ca/profileSubmit`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Profile-Submit-Service[CA Profile Submit Service]
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_517
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1020
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1053
