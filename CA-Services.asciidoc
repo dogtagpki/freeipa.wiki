@@ -55,6 +55,7 @@ This page describes CA services used by IPA.
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_616
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1137
 * `GET /ca/ee/ca/displayCertFromRequest`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Certificate-From-Request[CA Get Certificate From Request]
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_655
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1146
 * `GET /ca/rest/certs/<id>`
