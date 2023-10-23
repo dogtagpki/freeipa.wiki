@@ -42,6 +42,7 @@ This page describes CA services used by IPA.
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1076
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1095
 * `POST /ca/ee/ca/profileProcess`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Profile-Process-Service[CA Profile Process Service]
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_639
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1084
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1104
