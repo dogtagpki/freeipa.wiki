@@ -33,6 +33,7 @@ This page describes CA services used by IPA.
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1020
 ** https://pagure.io/certmonger/blob/master/f/src/submit-d.c#_1053
 * `POST /ca/ee/ca/profileSubmitSSLClient`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Profile-Submit-Service[CA Profile Submit Service]
 ** https://pagure.io/certmonger/blob/master/f/src/dogtag.c#_517
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/certs.py#L482-L488[CertDB.issue_server_cert()]
 * `GET /ca/ee/ca/profileReview`
