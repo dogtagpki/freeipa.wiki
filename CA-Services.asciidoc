@@ -114,6 +114,7 @@ This page describes CA services used by IPA.
 * `POST /ca/rest/authorities/<id>/disable`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1669-L1672[ra_lightweight_ca.disable_ca()]
 * `GET /ca/rest/authorities/<id>/cert`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Authority-Certificate-REST-API[CA Get Authority Certificate REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1657-L1659[ra_lightweight_ca.read_ca_cert()]
 * `GET /ca/rest/authorities/<id>/chain`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1663-L1665[ra_lightweight_ca.read_ca_chain()]
