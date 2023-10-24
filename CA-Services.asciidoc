@@ -83,6 +83,7 @@ This page describes CA services used by IPA.
 = Certificate Profiles =
 
 * `POST /ca/rest/profiles/raw`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Create-Profile-REST-API[CA Create Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1565-L1571[ra_certprofile.create_profile()]
 * `GET /ca/rest/profiles/<id>/raw`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Profile-REST-API[CA Get Profile REST API]
