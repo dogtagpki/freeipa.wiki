@@ -89,6 +89,7 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Profile-REST-API[CA Get Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1577-L1578[ra_certprofile.read_profile()]
 * `PUT /ca/rest/profiles/<id>/raw`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Update-Profile-REST-API[CA Update Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1585-L1591[ra_certprofile.update_profile()]
 * `POST /ca/rest/profiles/<id>?action=enable`
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1597[ra_certprofile.enable_profile()]
