@@ -104,7 +104,7 @@ This page describes CA services used by IPA.
 = Certificate Authorities =
 
 * `POST /ca/rest/authorities`
-** link:https://github.com/dogtagpki/pki/wiki/CA-List-Authorities-REST-API[CA List Authorities REST API]
+** link:https://github.com/dogtagpki/pki/wiki/CA-Create-Authority-REST-API[CA Create Authority REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1630-L1637[ra_lightweight_ca.create_ca()]
 * `GET /ca/rest/authorities/<id>`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Authority-REST-API[CA Get Authority REST API]
