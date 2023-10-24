@@ -92,10 +92,13 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Update-Profile-REST-API[CA Update Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1585-L1591[ra_certprofile.update_profile()]
 * `POST /ca/rest/profiles/<id>?action=enable`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Enable-Profile-REST-API[CA Enable Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1597[ra_certprofile.enable_profile()]
 * `POST /ca/rest/profiles/<id>?action=disable`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Disable-Profile-REST-API[CA Disable Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1603[ra_certprofile.disable_profile()]
 * `DELETE /ca/rest/profiles/<id>`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Delete-Profile-REST-API[CA Delete Profile REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1609[ra_certprofile.delete_profile()]
 
 = Certificate Authorities =
