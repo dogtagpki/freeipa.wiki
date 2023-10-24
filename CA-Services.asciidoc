@@ -120,6 +120,7 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Authority-Certificate-Chain-REST-API[CA Get Authority Certificate Chain REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1663-L1665[ra_lightweight_ca.read_ca_chain()]
 * `DELETE /ca/rest/authorities/<id>`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Delete-Authority-REST-API[CA Delete Authority REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1681[ra_lightweight_ca.delete_ca()]
 
 = Certificate Pruning =
