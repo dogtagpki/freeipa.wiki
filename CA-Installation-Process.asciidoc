@@ -160,7 +160,7 @@ It creates the config file with IPA specific parameters and passes it to the bas
 
 See also:
 
-* link:https://www.dogtagpki.org/wiki/IPA_PKI_10_CA_Installation[IPA PKI 10 CA Installation]
+* link:PKI-10-CA-Installation[IPA PKI 10 CA Installation]
 * link:https://www.dogtagpki.org/wiki/IPA_PKI_9_CA_Installation[IPA PKI 9 CA Installation]
 
 = Stopping certificate server instance to update CS.cfg =
