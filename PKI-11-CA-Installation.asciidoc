@@ -158,8 +158,8 @@ pki_sslserver_key_type = rsa
 pki_sslserver_nickname = Server-Cert cert-pki-ca
 pki_sslserver_subject_dn = cn=primary.example.com,O=EXAMPLE.COM
 pki_sslserver_token = internal
-pki_status_request_timeout = 15
 
+pki_status_request_timeout = 15
 pki_subordinate = False
 pki_subordinate_create_new_security_domain = False
 pki_subsystem = CA
