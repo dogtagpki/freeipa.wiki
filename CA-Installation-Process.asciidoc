@@ -161,6 +161,7 @@ It creates the config file with IPA specific parameters and passes it to the bas
 See also:
 
 * link:PKI-11-CA-Installation[IPA PKI 11 CA Installation]
+* link:PKI-11-CA-Clone-Installation[IPA PKI 11 CA Clone Installation]
 * link:PKI-10-CA-Installation[IPA PKI 10 CA Installation]
 * link:https://www.dogtagpki.org/wiki/IPA_PKI_9_CA_Installation[IPA PKI 9 CA Installation]
 
