@@ -184,8 +184,8 @@ pki_subsystem_key_type = rsa
 pki_subsystem_nickname = subsystemCert cert-pki-ca
 pki_subsystem_subject_dn = cn=CA Subsystem,O=EXAMPLE.COM
 pki_subsystem_token = internal
-pki_subsystem_type = ca
 
+pki_subsystem_type = ca
 pki_theme_enable = True
 pki_theme_server_dir = /usr/share/pki/common-ui
 pki_token_name = internal
