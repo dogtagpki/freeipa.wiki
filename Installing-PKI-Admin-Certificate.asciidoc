@@ -13,3 +13,11 @@ $ pki client-cert-import \
     --pkcs12 /root/ca-agent.p12 \
     --pkcs12-password Secret.123
 ----
+
+= Using Admin Certificate =
+
+To use the admin certificate, specify the nickname as follows:
+
+----
+$ pki -n ipa-ca-agent ca-user-find
+----
