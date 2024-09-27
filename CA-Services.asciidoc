@@ -64,6 +64,7 @@ This page describes CA services used by IPA.
 * `POST /ca/rest/certs/search`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Search-Certificates-REST-API[CA Search Certificates REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1824-L1838[ra.find()]
+** link:Certificate-Find-Process[Certificate Find Process]
 * `POST /ca/rest/agent/certs/<id>/revoke`
 ** link:https://github.com/dogtagpki/pki/wiki/CA-Revoke-Certificate-REST-API[CA Revoke Certificate REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1132[ra.revoke_certificate()]
