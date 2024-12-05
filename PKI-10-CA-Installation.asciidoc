@@ -118,13 +118,6 @@ pki_external_ca_cert_chain_path=<cert chain filename>
 pki_external_step_two=True
 ----
 
-= HTTP Proxy =
-
-See also:
-
-* https://github.com/freeipa/freeipa/blob/master/install/share/ipa-pki-proxy.conf.template
-* link:https://www.dogtagpki.org/wiki/PKI_Server_Proxy_Configuration[PKI Server Proxy Configuration]
-
 = Enabling Secure LDAP connection =
 
 After CA installation IPA enables secure LDAP connection with client certificate authenticaton in CS.cfg (see ipaserver/install/dogtaginstance.py):
