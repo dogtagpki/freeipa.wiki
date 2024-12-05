@@ -1,0 +1,4 @@
+= See Also =
+
+* https://github.com/freeipa/freeipa/blob/master/install/share/ipa-pki-proxy.conf.template
+* link:https://www.dogtagpki.org/wiki/PKI_Server_Proxy_Configuration[PKI Server Proxy Configuration]
