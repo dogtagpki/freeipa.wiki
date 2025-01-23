@@ -1,7 +1,9 @@
 = Overview =
 
-The `ipa-cert-fix` is meant to be a one-stop solution for sysadmins to bring up a PKI server that failed
-due to expired system certificates. In an IPA environment, LDAPI is used for the following reasons:
+The `ipa-cert-fix` is a tool that can be used to restore an IPA server that fails to start
+due to expired system certificates in PKI.
+
+IPA uses LDAPI to communicate to DS for the following reasons:
 
 - DS certificate may be expired.
 - We need to set/reset password for some accounts using `ldappasswd` which need confidentiality. Therefore we cannot use LDAPS/STARTTLS.
