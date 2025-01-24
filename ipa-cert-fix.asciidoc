@@ -1,0 +1,8 @@
+= Calling pki-server cert-fix =
+
+* https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_cert_fix.py#L360-L375
+
+= See Also =
+
+* link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-cert-fix.in[ipa-cert-fix.in]
+* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_cert_fix.py[ipa_cert_fix.py]
