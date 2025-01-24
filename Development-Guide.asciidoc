@@ -28,6 +28,7 @@
 * link:SCEP[SCEP]
 * link:Certmonger[Certmonger]
 * link:VLV[VLV]
+* link:ipa-cert-fix[ipa-cert-fix]
 
 = See Also =
 
