@@ -50,8 +50,8 @@ response = kra_client.keys.list_keys(
 
 for key_info in response.key_infos:
     kra_client.keys.modify_key_status(
-    key_info.get_key_id(),
-    pki.key.KeyClient.KEY_STATUS_INACTIVE)
+        key_info.get_key_id(),
+        pki.key.KeyClient.KEY_STATUS_INACTIVE)
 
 kra_client.keys.archive_encrypted_data(
     client_key_id,
