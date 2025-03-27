@@ -17,12 +17,12 @@ This page describes KRA services used by IPA.
 * `pki.crypto.CryptographyCryptoProvider`
 ** link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Client-in-Python[PKI Key Client in Python]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1973-L1976[kra.get_client()]
-* `pki.key`
-** link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Python-API[PKI Key Python API]
-** link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Request-Python-API[PKI Key Request Python API]
 * `pki.kra.KRAClient`
 ** link:https://github.com/dogtagpki/pki/wiki/PKI-KRA-Python-API[PKI KRA Python API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1080-L1106[vault_archive_internal.execute()]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]
+* `pki.key.KeyClient`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Python-API[PKI Key Python API]
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Request-Python-API[PKI Key Request Python API]
