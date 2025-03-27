@@ -24,7 +24,6 @@ This page describes KRA services used by IPA.
 = pki.kra.KRAClient =
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-KRA-Python-API[PKI KRA Python API]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1080-L1106[vault_archive_internal.execute()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]
@@ -33,3 +32,16 @@ This page describes KRA services used by IPA.
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Python-API[PKI Key Python API]
 * link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Request-Python-API[PKI Key Request Python API]
+
+In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]:
+
+----
+response = kra_client.keys.list_keys(
+    client_key_id, pki.key.KeyClient.KEY_STATUS_ACTIVE)
+
+for key_info in response.key_infos:
+    kra_client.keys.modify_key_status(
+        key_info.get_key_id(),
+        pki.key.KeyClient.KEY_STATUS_INACTIVE)
+----
+
