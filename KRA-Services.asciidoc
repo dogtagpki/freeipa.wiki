@@ -25,12 +25,9 @@ This page describes KRA services used by IPA.
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-KRA-Python-API[PKI KRA Python API]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]
+
 
 = pki.key.KeyClient =
-
-* link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Python-API[PKI Key Python API]
-* link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Request-Python-API[PKI Key Request Python API]
 
 In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]:
 
@@ -64,3 +61,27 @@ kra_client.keys.archive_encrypted_data(
     algorithm_oid=algorithm_oid,
     nonce_iv=nonce)
 ----
+
+In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]:
+
+----
+response = kra_client.keys.list_keys(
+    client_key_id,
+    pki.key.KeyClient.KEY_STATUS_ACTIVE)
+
+if not len(response.key_infos):
+    raise errors.NotFound(reason=_('No archived data.'))
+
+key_info = response.key_infos[0]
+
+kra_client.keys.encrypt_alg_oid = algorithm_oid
+
+key = kra_client.keys.retrieve_key(
+    key_info.get_key_id(),
+    wrapped_session_key)
+----
+
+See also:
+
+* link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Python-API[PKI Key Python API]
+* link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Request-Python-API[PKI Key Request Python API]
