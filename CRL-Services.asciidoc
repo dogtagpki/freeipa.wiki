@@ -1,0 +1,15 @@
+:underscore: _
+
+= Overview =
+
+This page describes CRL services used by IPA.
+
+= CRL =
+
+* `GET /ca/ee/ca/getCRL`
+** link:https://github.com/dogtagpki/pki/wiki/GetCRL-Service[GetCRL Service]
+** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/ipa-pki-proxy.conf.template#L47-L48[ipa-pki-proxy.conf.template]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L301-L308[CAInstance.crl_rewriterule]
+* `POST /ca/agent/ca/updateCRL`
+** link:https://github.com/dogtagpki/pki/wiki/UpdateCRL-Service[UpdateCRL Service]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1456-L1462[ra.updateCRL()]
