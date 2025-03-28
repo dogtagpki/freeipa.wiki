@@ -12,7 +12,9 @@
 = Services =
 
 * link:HTTP-Proxy[HTTP Proxy]
+* link:SD-Services[SD Services]
 * link:CA-Services[CA Services]
+* link:CRL-Services[CRL Services]
 * link:KRA-Services[KRA Services]
 * link:OCSP-Services[OCSP Services]
 * link:ACME-Services[ACME Services]
