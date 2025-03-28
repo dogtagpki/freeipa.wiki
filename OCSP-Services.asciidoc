@@ -1,0 +1,17 @@
+:underscore: _
+
+= Overview =
+
+This page describes OCSP services used by IPA.
+
+= OCSP =
+
+* `POST /ca/ocsp`
+** link:https://github.com/dogtagpki/pki/wiki/OCSP-Service[OCSP Service]
+** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/acmeIPAServerCert.cfg#L62[acmeIPAServerCert.cfg]
+** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/caIPAserviceCert.cfg#L48[caIPAserviceCert.cfg]
+** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/caIPAserviceCert.UPGRADE.cfg#L48[caIPAserviceCert.UPGRADE.cfg]
+** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/IECUserRoles.cfg#L48[IECUserRoles.cfg]
+** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/KDCs_PKINIT_Certs.cfg#L48[KDCs_PKINIT_Certs.cfg]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/server/upgrade.py#L497-L502[ca_add_default_ocsp_uri()]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L1008-L1009[PKIIniLoader.{underscore}_init__()]
