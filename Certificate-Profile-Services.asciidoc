@@ -1,0 +1,27 @@
+:underscore: _
+
+= Overview =
+
+This page describes certificate profile services used by IPA.
+
+= Certificate Profiles =
+
+* `POST /ca/rest/profiles/raw`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Create-Profile-REST-API[CA Create Profile REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1565-L1571[ra_certprofile.create_profile()]
+* `GET /ca/rest/profiles/<id>/raw`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Profile-REST-API[CA Get Profile REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1577-L1578[ra_certprofile.read_profile()]
+* `PUT /ca/rest/profiles/<id>/raw`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Update-Profile-REST-API[CA Update Profile REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1585-L1591[ra_certprofile.update_profile()]
+* `POST /ca/rest/profiles/<id>?action=enable`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Enable-Profile-REST-API[CA Enable Profile REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1597[ra_certprofile.enable_profile()]
+* `POST /ca/rest/profiles/<id>?action=disable`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Disable-Profile-REST-API[CA Disable Profile REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1603[ra_certprofile.disable_profile()]
+* `DELETE /ca/rest/profiles/<id>`
+** link:https://github.com/dogtagpki/pki/wiki/CA-Delete-Profile-REST-API[CA Delete Profile REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1609[ra_certprofile.delete_profile()]
+
