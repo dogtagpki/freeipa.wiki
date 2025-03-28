@@ -18,10 +18,51 @@ See also:
 
 = pki.client.PKIConnection =
 
+In link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in#L61C12-L65[get_conn()]:
+
+----
+conn = PKIConnection(
+    hostname=hostname,
+    subsystem=subsystem,
+    cert_paths=paths.IPA_CA_CRT)
+----
+
+In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L82-L87[get_security_domain()]:
+
+----
+connection = PKIConnection(
+    protocol='https',
+    hostname=api.env.ca_host,
+    port='8443',
+    cert_paths=paths.IPA_CA_CRT)
+----
+
+In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1538-L1549[kra.get_client()]:
+
+----
+connection = PKIConnection(
+   'https',
+   self.kra_host,
+   str(self.kra_port),
+   'kra',
+   cert_paths=paths.IPA_CA_CRT)
+
+connection.set_authentication_cert(paths.RA_AGENT_PEM,
+                                   paths.RA_AGENT_KEY)
+----
+
+See also:
+
 * link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
-* link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in#L61C12-L65[get_conn()]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L82-L87[get_security_domain()]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1980-L1986[kra.get_client()]
+
+= pki.system.SecurityDomainClient =
+
+In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L88C1-L89C43[get_security_domain()]:
+
+----
+domain_client = pki.system.SecurityDomainClient(connection)
+info = domain_client.get_domain_info()
+----
 
 = pki.kra.KRAClient =
 
