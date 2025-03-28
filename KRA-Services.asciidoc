@@ -2,24 +2,26 @@
 
 This page describes KRA services used by IPA.
 
+= pki.crypto.CryptographyCryptoProvider =
+
+In https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1533-L1536[kra.get_client()]:
+
+----
+crypto = cryptoutil.CryptographyCryptoProvider(
+    transport_cert_nick="ra_agent",
+    transport_cert=x509.load_certificate_from_file(paths.RA_AGENT_PEM))
+----
+
+See also:
+
+* link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Client-in-Python[PKI Key Client in Python]
+
 = pki.client.PKIConnection =
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
 * link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in#L61C12-L65[get_conn()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L82-L87[get_security_domain()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1980-L1986[kra.get_client()]
-
-= pki.account.AccountClient =
-
-* link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L844[vault_del.post_callback()]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1081[vault_archive_internal.execute()]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1158[vault_retrieve_internal.execute()]
-
-= pki.crypto.CryptographyCryptoProvider =
-
-* link:https://github.com/dogtagpki/pki/wiki/PKI-Key-Client-in-Python[PKI Key Client in Python]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1973-L1976[kra.get_client()]
 
 = pki.kra.KRAClient =
 
@@ -33,6 +35,13 @@ In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault
 transport_cert = kra_client.system_certs.get_transport_cert()
 config['transport_cert'] = transport_cert.binary
 ----
+
+= pki.account.AccountClient =
+
+* link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
+* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L844[vault_del.post_callback()]
+* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1081[vault_archive_internal.execute()]
+* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1158[vault_retrieve_internal.execute()]
 
 = pki.key.KeyClient =
 
