@@ -1,0 +1,11 @@
+:underscore: _
+
+= Overview =
+
+This page describes security domain services used by IPA.
+
+= Security Domain =
+
+* `DELETE /ca/securityDomain/hosts/<id>`
+** link:https://github.com/dogtagpki/pki/wiki/SD-Delete-Host-REST-API[SD Delete Host REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1698-L1701[ra_securitydomain.delete_domain()]
