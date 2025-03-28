@@ -43,6 +43,12 @@ config['transport_cert'] = transport_cert.binary
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1081[vault_archive_internal.execute()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1158[vault_retrieve_internal.execute()]
 
+----
+kra_account = pki.account.AccountClient(kra_client.connection)
+kra_account.login()
+kra_account.logout()
+----
+
 = pki.key.KeyClient =
 
 In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]:
