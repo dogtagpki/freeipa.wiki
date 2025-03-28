@@ -4,7 +4,7 @@ This page describes KRA services used by IPA.
 
 = pki.crypto.CryptographyCryptoProvider =
 
-In https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1533-L1536[kra.get_client()]:
+`CryptographyCryptoProvider` is used in https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1533-L1536[kra.get_client()]:
 
 ----
 crypto = cryptoutil.CryptographyCryptoProvider(
@@ -18,7 +18,7 @@ See also:
 
 = pki.client.PKIConnection =
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in#L61C12-L65[get_conn()]:
+`PKIConnection` is used in link:https://github.com/dogtagpki/freeipa/blob/master/install/tools/ipa-pki-wait-running.in#L61C12-L65[get_conn()]:
 
 ----
 conn = PKIConnection(
@@ -27,7 +27,7 @@ conn = PKIConnection(
     cert_paths=paths.IPA_CA_CRT)
 ----
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L82-L87[get_security_domain()]:
+`PKIConnection` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L82-L87[get_security_domain()]:
 
 ----
 connection = PKIConnection(
@@ -37,7 +37,7 @@ connection = PKIConnection(
     cert_paths=paths.IPA_CA_CRT)
 ----
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1538-L1549[kra.get_client()]:
+`PKIConnection` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1538-L1549[kra.get_client()]:
 
 ----
 connection = PKIConnection(
@@ -57,7 +57,7 @@ See also:
 
 = pki.system.SecurityDomainClient =
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L88C1-L89C43[get_security_domain()]:
+`SecurityDomainClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L88C1-L89C43[get_security_domain()]:
 
 ----
 domain_client = pki.system.SecurityDomainClient(connection)
@@ -70,7 +70,7 @@ info = domain_client.get_domain_info()
 
 = pki.systemcert.SystemCertClient =
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]:
+`SystemCertClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]:
 
 ----
 transport_cert = kra_client.system_certs.get_transport_cert()
@@ -79,7 +79,8 @@ config['transport_cert'] = transport_cert.binary
 
 = pki.account.AccountClient =
 
-* link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
+`AccountClient` is used in:
+
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L844[vault_del.post_callback()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1081[vault_archive_internal.execute()]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1158[vault_retrieve_internal.execute()]
@@ -90,9 +91,13 @@ kra_account.login()
 kra_account.logout()
 ----
 
+See also:
+
+* link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
+
 = pki.key.KeyClient =
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]:
+`KeyClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L843-L858[vault_del.post_callback()]:
 
 ----
 response = kra_client.keys.list_keys(
@@ -104,7 +109,7 @@ for key_info in response.key_infos:
         pki.key.KeyClient.KEY_STATUS_INACTIVE)
 ----
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1080-L1106[vault_archive_internal.execute()]:
+`KeyClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1080-L1106[vault_archive_internal.execute()]:
 
 ----
 response = kra_client.keys.list_keys(
@@ -125,7 +130,7 @@ kra_client.keys.archive_encrypted_data(
     nonce_iv=nonce)
 ----
 
-In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]:
+`KeyClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1157-L1181[vault_retrieve_internal.execute()]:
 
 ----
 response = kra_client.keys.list_keys(
