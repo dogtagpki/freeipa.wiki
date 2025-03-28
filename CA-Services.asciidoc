@@ -81,27 +81,6 @@ This page describes CA services used by IPA.
 ** link:https://github.com/dogtagpki/pki/wiki/PKI-CA-Retrieve-Certificate-Request-REST-API[PKI CA Retrieve Certificate Request REST API]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L806[ra.check_request_status()]
 
-= Certificate Profiles =
-
-* `POST /ca/rest/profiles/raw`
-** link:https://github.com/dogtagpki/pki/wiki/CA-Create-Profile-REST-API[CA Create Profile REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1565-L1571[ra_certprofile.create_profile()]
-* `GET /ca/rest/profiles/<id>/raw`
-** link:https://github.com/dogtagpki/pki/wiki/CA-Get-Profile-REST-API[CA Get Profile REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1577-L1578[ra_certprofile.read_profile()]
-* `PUT /ca/rest/profiles/<id>/raw`
-** link:https://github.com/dogtagpki/pki/wiki/CA-Update-Profile-REST-API[CA Update Profile REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1585-L1591[ra_certprofile.update_profile()]
-* `POST /ca/rest/profiles/<id>?action=enable`
-** link:https://github.com/dogtagpki/pki/wiki/CA-Enable-Profile-REST-API[CA Enable Profile REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1597[ra_certprofile.enable_profile()]
-* `POST /ca/rest/profiles/<id>?action=disable`
-** link:https://github.com/dogtagpki/pki/wiki/CA-Disable-Profile-REST-API[CA Disable Profile REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1603[ra_certprofile.disable_profile()]
-* `DELETE /ca/rest/profiles/<id>`
-** link:https://github.com/dogtagpki/pki/wiki/CA-Delete-Profile-REST-API[CA Delete Profile REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1609[ra_certprofile.delete_profile()]
-
 = Certificate Authorities =
 
 * `POST /ca/rest/authorities`
@@ -137,31 +116,3 @@ This page describes CA services used by IPA.
 * `pki ca-job-start pruning`
 ** link:https://github.com/dogtagpki/pki/wiki/PKI-Job-CLI[PKI Job CLI]
 ** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/ipa_acme_manage.py#L317C26-L319[IPAACMEManage.pruning.run_pruning()]
-
-= CRL =
-
-* `GET /ca/ee/ca/getCRL`
-** link:https://github.com/dogtagpki/pki/wiki/GetCRL-Service[GetCRL Service]
-** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/ipa-pki-proxy.conf.template#L47-L48[ipa-pki-proxy.conf.template]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L301-L308[CAInstance.crl_rewriterule]
-* `POST /ca/agent/ca/updateCRL`
-** link:https://github.com/dogtagpki/pki/wiki/UpdateCRL-Service[UpdateCRL Service]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1456-L1462[ra.updateCRL()]
-
-= OCSP =
-
-* `POST /ca/ocsp`
-** link:https://github.com/dogtagpki/pki/wiki/OCSP-Service[OCSP Service]
-** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/acmeIPAServerCert.cfg#L62[acmeIPAServerCert.cfg]
-** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/caIPAserviceCert.cfg#L48[caIPAserviceCert.cfg]
-** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/caIPAserviceCert.UPGRADE.cfg#L48[caIPAserviceCert.UPGRADE.cfg]
-** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/IECUserRoles.cfg#L48[IECUserRoles.cfg]
-** link:https://github.com/dogtagpki/freeipa/blob/master/install/share/profiles/KDCs_PKINIT_Certs.cfg#L48[KDCs_PKINIT_Certs.cfg]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/server/upgrade.py#L497-L502[ca_add_default_ocsp_uri()]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L1008-L1009[PKIIniLoader.{underscore}_init__()]
-
-= Security Domain =
-
-* `DELETE /ca/securityDomain/hosts/<id>`
-** link:https://github.com/dogtagpki/pki/wiki/SD-Delete-Host-REST-API[SD Delete Host REST API]
-** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1698-L1701[ra_securitydomain.delete_domain()]
