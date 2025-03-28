@@ -24,8 +24,15 @@ This page describes KRA services used by IPA.
 = pki.kra.KRAClient =
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-KRA-Python-API[PKI KRA Python API]
-* link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]
 
+= pki.systemcert.SystemCertClient =
+
+In link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/vault.py#L1018-L1020[vaultconfig_show.execute()]:
+
+----
+transport_cert = kra_client.system_certs.get_transport_cert()
+config['transport_cert'] = transport_cert.binary
+----
 
 = pki.key.KeyClient =
 
