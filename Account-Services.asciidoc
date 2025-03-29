@@ -1,0 +1,15 @@
+:underscore: _
+
+= Overview =
+
+This page describes authentication services used by IPA.
+
+= Authentication =
+
+* `GET /ca/rest/account/login`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Login-REST-API[PKI Login REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1201-L1208[RestClient.{underscore}_enter__()]
+* `GET /ca/rest/account/logout`
+** link:https://github.com/dogtagpki/pki/wiki/PKI-Logout-REST-API[PKI Logout REST API]
+** link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/plugins/dogtag.py#L1217-L1224[RestClient.{underscore}_exit__()]
+
