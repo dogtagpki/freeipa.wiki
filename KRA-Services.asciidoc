@@ -55,15 +55,6 @@ See also:
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-Client-Python-API[PKI Client Python API]
 
-= pki.system.SecurityDomainClient =
-
-`SecurityDomainClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L88C1-L89C43[get_security_domain()]:
-
-----
-domain_client = pki.system.SecurityDomainClient(connection)
-info = domain_client.get_domain_info()
-----
-
 = pki.kra.KRAClient =
 
 * link:https://github.com/dogtagpki/pki/wiki/PKI-KRA-Python-API[PKI KRA Python API]
