@@ -4,7 +4,16 @@
 
 This page describes security domain services used by IPA.
 
-= Security Domain =
+= Getting Security Domain Info =
+
+`SecurityDomainClient` is used in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/dogtaginstance.py#L88C1-L89C43[get_security_domain()]:
+
+----
+domain_client = pki.system.SecurityDomainClient(connection)
+info = domain_client.get_domain_info()
+----
+
+= Deleting Security Domain Host =
 
 * `DELETE /ca/securityDomain/hosts/<id>`
 ** link:https://github.com/dogtagpki/pki/wiki/SD-Delete-Host-REST-API[SD Delete Host REST API]
