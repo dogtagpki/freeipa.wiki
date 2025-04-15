@@ -39,6 +39,7 @@
 * link:Certmonger[Certmonger]
 * link:VLV[VLV]
 * link:ipa-cert-fix[ipa-cert-fix]
+* link:ipa-pki-retrieve-key[ipa-pki-retrieve-key]
 
 = See Also =
 
