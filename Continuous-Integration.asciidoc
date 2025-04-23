@@ -1,0 +1,36 @@
+= Configuration =
+
+* link:https://github.com/dogtagpki/freeipa/blob/master/.freeipa-pr-ci.yaml[.freeipa-pr-ci.yaml]
+* link:https://github.com/dogtagpki/freeipa/blob/master/ipatests/prci_definitions/gating.yaml[ipatests/prci_definitions/gating.yaml]
+
+= Enabling COPR Repository =
+
+----
+jobs:
+  fedora-latest/build:
+    requires: []
+    priority: 150
+    job:
+      class: Build
+      args:
+        copr: '@pki/master'
+        git_repo: '{git_repo}'
+        git_refspec: '{git_refspec}'
+        template: &ci-master-latest
+          name: freeipa/ci-master-f38
+          version: 0.0.1
+        timeout: 1800
+        topology: *build
+
+  fedora-latest/...:
+    requires: [fedora-latest/build]
+    priority: 50
+    job:
+      class: RunPytest
+      args:
+        build_url: '{fedora-latest/build_url}'
+        copr: '@pki/master'
+        update_packages: True
+        test_suite: ...
+        ...
+----
