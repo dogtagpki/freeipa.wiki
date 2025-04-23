@@ -1,3 +1,7 @@
+= Testing =
+
+* link:Continuous-Integration[Continuous Integration]
+
 = Packaging =
 
 * link:Packaging[Packaging]
