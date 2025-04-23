@@ -3,7 +3,7 @@
 * link:https://github.com/dogtagpki/freeipa/blob/master/.freeipa-pr-ci.yaml[.freeipa-pr-ci.yaml]
 * link:https://github.com/dogtagpki/freeipa/blob/master/ipatests/prci_definitions/gating.yaml[ipatests/prci_definitions/gating.yaml]
 
-= Enabling COPR Repository =
+= Enabling PKI COPR Repository =
 
 ----
 jobs:
