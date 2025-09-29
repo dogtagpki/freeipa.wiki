@@ -3,7 +3,7 @@
 This page describes the ACME installation process in IPA 4.9.
 
 This process is defined in link:https://github.com/dogtagpki/freeipa/blob/master/ipaserver/install/cainstance.py#L1503[CAInstance.setup_acme()].
-It sets up link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/Installing_PKI_ACME_Responder.md[ACME responder], if needed.
+It sets up link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/installing-acme-responder.adoc[ACME responder], if needed.
 
 = Installation Process =
 
@@ -18,4 +18,4 @@ It sets up link:https://github.com/dogtagpki/pki/blob/master/docs/installation/a
 
 = See Also =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/Installing_PKI_ACME_Responder.md[Installing PKI ACME Responder]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/installing-acme-responder.adoc[Installing PKI ACME Responder]
